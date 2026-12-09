@@ -1,0 +1,72 @@
+{% extends "layouts/app_shell.html" %}
+{% load i18n %}
+{% block title %}{% translate "Design system" %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-5xl space-y-8">
+  <h1 class="text-2xl">{% translate "Design system" %}</h1>
+
+  <section class="card space-y-4">
+    <h2 class="text-lg">{% translate "Colours" %}</h2>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div><div class="h-12 rounded-lg bg-primary-700"></div><p class="mt-1 text-xs">Primary #0E5E6F</p></div>
+      <div><div class="h-12 rounded-lg bg-accent"></div><p class="mt-1 text-xs">Accent #C8963E</p></div>
+      <div><div class="h-12 rounded-lg border bg-surface"></div><p class="mt-1 text-xs">Surface #F6F8F9</p></div>
+      <div><div class="h-12 rounded-lg bg-slate-800"></div><p class="mt-1 text-xs">Text #1E293B</p></div>
+      <div><div class="h-12 rounded-lg bg-success"></div><p class="mt-1 text-xs">Success #15803D</p></div>
+      <div><div class="h-12 rounded-lg bg-warning"></div><p class="mt-1 text-xs">Warning #B45309</p></div>
+      <div><div class="h-12 rounded-lg bg-danger"></div><p class="mt-1 text-xs">Danger #B42318</p></div>
+      <div><div class="h-12 rounded-lg bg-info"></div><p class="mt-1 text-xs">Info #1D4ED8</p></div>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <span class="badge bg-criticality-critical text-white">{% translate "Critical" %}</span>
+      <span class="badge bg-criticality-high text-white">{% translate "High" %}</span>
+      <span class="badge bg-criticality-medium text-white">{% translate "Medium" %}</span>
+      <span class="badge bg-criticality-low text-white">{% translate "Low" %}</span>
+      <span class="badge bg-criticality-none text-white">{% translate "Non-time-critical" %}</span>
+      <span class="badge bg-criticality-unclassified text-white">{% translate "Unclassified" %}</span>
+    </div>
+  </section>
+
+  <section class="card space-y-3">
+    <h2 class="text-lg">{% translate "Typography" %}</h2>
+    <p class="font-arabic text-xl">خط القاهرة — مسار لاستمرارية الأعمال ٠١٢٣ 0123</p>
+    <p class="font-latin text-xl">Inter — Masar business continuity 0123</p>
+    <p>{% translate "Mixed user text:" %} {% include "components/user_text.html" with text="بوابة الدفع Payment Gateway (RTO 2h)" %}</p>
+  </section>
+
+  <section class="card space-y-3">
+    <h2 class="text-lg">{% translate "Buttons and badges" %}</h2>
+    <div class="flex flex-wrap gap-2">
+      {% translate "Save" as l1 %}{% include "components/button.html" with label=l1 variant="primary" %}
+      {% translate "Cancel" as l2 %}{% include "components/button.html" with label=l2 variant="secondary" %}
+      {% translate "Submit for approval" as l3 %}{% include "components/button.html" with label=l3 variant="accent" %}
+      {% translate "Archive" as l4 %}{% include "components/button.html" with label=l4 variant="danger" %}
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {% translate "Approved" as b1 %}{% include "components/badge.html" with label=b1 tone="success" %}
+      {% translate "Submitted" as b2 %}{% include "components/badge.html" with label=b2 tone="info" %}
+      {% translate "Returned" as b3 %}{% include "components/badge.html" with label=b3 tone="warning" %}
+      {% translate "Incomplete" as b4 %}{% include "components/badge.html" with label=b4 tone="danger" %}
+      {% translate "Draft" as b5 %}{% include "components/badge.html" with label=b5 tone="neutral" %}
+    </div>
+  </section>
+
+  <section class="grid gap-4 sm:grid-cols-3">
+    {% translate "Services assessed" as k1 %}{% include "components/kpi_card.html" with label=k1 value="9 / 12" %}
+    {% translate "Critical services" as k2 %}{% include "components/kpi_card.html" with label=k2 value=2 %}
+    {% translate "Awaiting approval" as k3 %}{% include "components/kpi_card.html" with label=k3 value=3 %}
+  </section>
+
+  <section class="space-y-2">
+    {% translate "Assessment approved." as a1 %}{% include "components/alert.html" with message=a1 tone="success" %}
+    {% translate "Review is overdue." as a2 %}{% include "components/alert.html" with message=a2 tone="warning" %}
+    {% translate "Assessment is incomplete." as a3 %}{% include "components/alert.html" with message=a3 tone="danger" %}
+  </section>
+
+  <section class="card">
+    <h2 class="mb-3 text-lg">{% translate "Form field" %}</h2>
+    <label class="field-label" for="sg-name">{% translate "Service name" %}</label>
+    <input id="sg-name" class="field-input" dir="auto" type="text">
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,2 @@
+{% comment %}Usage: include "components/badge.html" with label="..." tone="primary|success|warning|danger|info|neutral" {% endcomment %}
+<span class="badge {% if tone == 'success' %}bg-success-light text-success{% elif tone == 'warning' %}bg-warning-light text-warning{% elif tone == 'danger' %}bg-danger-light text-danger{% elif tone == 'info' %}bg-info-light text-info{% elif tone == 'primary' %}bg-primary-50 text-primary-700{% else %}bg-slate-100 text-slate-700{% endif %}"><span class="badge-dot bg-current" aria-hidden="true"></span>{{ label }}</span>

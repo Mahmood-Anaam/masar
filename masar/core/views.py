@@ -5,7 +5,7 @@ import logging
 import httpx
 from django.conf import settings
 from django.db import DatabaseError, connection
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
@@ -57,3 +57,20 @@ def health(request):
 def home(request):
     """Landing page. Replaced by the dashboard in milestone M5."""
     return render(request, "core/home.html")
+
+
+CRITICALITY_SAMPLES = [
+    ("critical", "Critical"),
+    ("high", "High"),
+    ("medium", "Medium"),
+    ("low", "Low"),
+    ("none", "Non-time-critical"),
+    ("unclassified", "Unclassified"),
+]
+
+
+def styleguide(request):
+    """Living design-system reference. Only available when DEBUG is on."""
+    if not settings.DEBUG:
+        raise Http404
+    return render(request, "core/styleguide.html", {"criticality_samples": CRITICALITY_SAMPLES})

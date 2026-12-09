@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 05:23+0300\n"
+"POT-Creation-Date: 2026-12-09 05:26+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -58,16 +58,222 @@ msgstr ""
 msgid "users"
 msgstr ""
 
-#: templates/base.html:7 templates/core/home.html:5
+#: templates/400.html:3 templates/400.html:9
+msgid "Bad request"
+msgstr ""
+
+#: templates/400.html:8 templates/403.html:8 templates/404.html:8
+#: templates/500.html:8 templates/base.html:8 templates/core/home.html:6
+#: templates/layouts/app_shell.html:11 templates/layouts/app_shell.html:34
 msgid "Masar"
 msgstr ""
 
-#: templates/core/home.html:3
-msgid "Home"
+#: templates/400.html:10
+msgid "The request could not be understood."
 msgstr ""
 
-#: templates/core/home.html:6
+#: templates/400.html:11 templates/403.html:11 templates/404.html:11
+#: templates/500.html:11
+msgid "Back to home"
+msgstr ""
+
+#: templates/403.html:3 templates/403.html:9
+msgid "Access denied"
+msgstr ""
+
+#: templates/403.html:10
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: templates/404.html:3 templates/404.html:9
+msgid "Page not found"
+msgstr ""
+
+#: templates/404.html:10
+msgid "The page you are looking for does not exist or has been moved."
+msgstr ""
+
+#: templates/500.html:3 templates/500.html:9
+msgid "Something went wrong"
+msgstr ""
+
+#: templates/500.html:10
+msgid "An unexpected error occurred. Please try again later."
+msgstr ""
+
+#: templates/base.html:17
+msgid "Skip to main content"
+msgstr ""
+
+#: templates/core/home.html:3 templates/layouts/app_shell.html:17
+msgid "Dashboard"
+msgstr ""
+
+#: templates/core/home.html:7
 msgid ""
 "Decision support for business continuity and critical service recovery "
 "prioritization."
+msgstr ""
+
+#: templates/core/home.html:9
+msgid ""
+"The system is being set up. Features will appear here as they are delivered."
+msgstr ""
+
+#: templates/core/styleguide.html:3 templates/core/styleguide.html:6
+msgid "Design system"
+msgstr ""
+
+#: templates/core/styleguide.html:9
+msgid "Colours"
+msgstr ""
+
+#: templates/core/styleguide.html:21
+msgid "Critical"
+msgstr ""
+
+#: templates/core/styleguide.html:22
+msgid "High"
+msgstr ""
+
+#: templates/core/styleguide.html:23
+msgid "Medium"
+msgstr ""
+
+#: templates/core/styleguide.html:24
+msgid "Low"
+msgstr ""
+
+#: templates/core/styleguide.html:25
+msgid "Non-time-critical"
+msgstr ""
+
+#: templates/core/styleguide.html:26
+msgid "Unclassified"
+msgstr ""
+
+#: templates/core/styleguide.html:31
+msgid "Typography"
+msgstr ""
+
+#: templates/core/styleguide.html:34
+msgid "Mixed user text:"
+msgstr ""
+
+#: templates/core/styleguide.html:38
+msgid "Buttons and badges"
+msgstr ""
+
+#: templates/core/styleguide.html:40
+msgid "Save"
+msgstr ""
+
+#: templates/core/styleguide.html:41
+msgid "Cancel"
+msgstr ""
+
+#: templates/core/styleguide.html:42
+msgid "Submit for approval"
+msgstr ""
+
+#: templates/core/styleguide.html:43
+msgid "Archive"
+msgstr ""
+
+#: templates/core/styleguide.html:46
+msgid "Approved"
+msgstr ""
+
+#: templates/core/styleguide.html:47
+msgid "Submitted"
+msgstr ""
+
+#: templates/core/styleguide.html:48
+msgid "Returned"
+msgstr ""
+
+#: templates/core/styleguide.html:49
+msgid "Incomplete"
+msgstr ""
+
+#: templates/core/styleguide.html:50
+msgid "Draft"
+msgstr ""
+
+#: templates/core/styleguide.html:55
+msgid "Services assessed"
+msgstr ""
+
+#: templates/core/styleguide.html:56
+msgid "Critical services"
+msgstr ""
+
+#: templates/core/styleguide.html:57
+msgid "Awaiting approval"
+msgstr ""
+
+#: templates/core/styleguide.html:61
+msgid "Assessment approved."
+msgstr ""
+
+#: templates/core/styleguide.html:62
+msgid "Review is overdue."
+msgstr ""
+
+#: templates/core/styleguide.html:63
+msgid "Assessment is incomplete."
+msgstr ""
+
+#: templates/core/styleguide.html:67
+msgid "Form field"
+msgstr ""
+
+#: templates/core/styleguide.html:68
+msgid "Service name"
+msgstr ""
+
+#: templates/layouts/app_shell.html:12
+msgid "Business continuity"
+msgstr ""
+
+#: templates/layouts/app_shell.html:15
+msgid "Main navigation"
+msgstr ""
+
+#: templates/layouts/app_shell.html:18
+msgid "Business services"
+msgstr ""
+
+#: templates/layouts/app_shell.html:19
+msgid "Assessments"
+msgstr ""
+
+#: templates/layouts/app_shell.html:20
+msgid "Technical systems"
+msgstr ""
+
+#: templates/layouts/app_shell.html:21
+msgid "Risk matrix"
+msgstr ""
+
+#: templates/layouts/app_shell.html:22
+msgid "Results"
+msgstr ""
+
+#: templates/layouts/app_shell.html:23
+msgid "Reports"
+msgstr ""
+
+#: templates/layouts/app_shell.html:24
+msgid "Settings"
+msgstr ""
+
+#: templates/layouts/app_shell.html:33
+msgid "Open menu"
+msgstr ""
+
+#: templates/layouts/app_shell.html:48
+msgid ""
+"Recovery priorities are relative decision support, not an executable "
+"recovery schedule."
 msgstr ""
