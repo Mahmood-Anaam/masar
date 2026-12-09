@@ -18,7 +18,7 @@ deployment; each phase's documents live in the matching folder.
 
 | Milestone | Scope | Status |
 |---|---|---|
-| M0 | Skeleton, tooling, CI, i18n/RTL, design system, deployment spike | In review — [plan](04-development/plans/2026-12-09-m0-project-skeleton.md), [review](04-development/m0-review.md) |
+| M0 | Skeleton, tooling, CI, i18n/RTL, design system, deployment spike | Merged (live deployment pending) — [plan](04-development/plans/2026-12-09-m0-project-skeleton.md), [review](04-development/m0-review.md) |
 | M1 | TDRP domain engine + golden tests | Planned |
 | M2 | Accounts, roles, Supabase Auth, user management, audit base | Planned |
 | M3 | Organization profile, units, configuration versions, risk matrix | Planned |
