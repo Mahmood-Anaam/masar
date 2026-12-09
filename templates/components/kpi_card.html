@@ -1,0 +1,6 @@
+{% comment %}Usage: include "components/kpi_card.html" with label="..." value=12 hint="..." {% endcomment %}
+<div class="card flex flex-col gap-1">
+  <span class="text-sm text-slate-500">{{ label }}</span>
+  <bdi dir="ltr" class="text-3xl font-bold text-primary-700">{{ value }}</bdi>
+  {% if hint %}<span class="text-xs text-slate-400">{{ hint }}</span>{% endif %}
+</div>

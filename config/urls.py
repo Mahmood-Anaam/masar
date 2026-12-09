@@ -1,0 +1,23 @@
+"""Root URL configuration.
+
+Machine endpoints (health) are not language-prefixed; every page is served under
+``/ar/`` or ``/en/`` (I18N-01).
+"""
+
+from django.conf.urls.i18n import i18n_patterns
+from django.contrib import admin
+from django.urls import include, path
+from django.views.i18n import set_language
+
+from masar.core.urls import i18n_urlpatterns as core_pages
+
+urlpatterns = [
+    path("", include("masar.core.urls")),
+    path("i18n/setlang/", set_language, name="set_language"),
+    path("django-admin/", admin.site.urls),
+]
+
+urlpatterns += i18n_patterns(
+    path("", include((core_pages, "core"))),
+    prefix_default_language=True,
+)

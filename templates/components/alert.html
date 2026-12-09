@@ -1,0 +1,2 @@
+{% comment %}Usage: include "components/alert.html" with message="..." tone="success|warning|danger|info" {% endcomment %}
+<div role="{% if tone == 'danger' %}alert{% else %}status{% endif %}" class="rounded-lg border-s-4 px-4 py-3 text-sm {% if tone == 'success' %}border-success bg-success-light text-success{% elif tone == 'warning' %}border-warning bg-warning-light text-warning{% elif tone == 'danger' %}border-danger bg-danger-light text-danger{% else %}border-info bg-info-light text-info{% endif %}">{{ message }}</div>

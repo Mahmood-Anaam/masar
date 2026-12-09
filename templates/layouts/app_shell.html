@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block body %}
+<div class="flex min-h-full" x-data="shell">
+  {# Sidebar #}
+  <aside class="fixed inset-y-0 start-0 z-40 w-64 -translate-x-full bg-primary-900 transition-transform rtl:translate-x-full lg:static lg:translate-x-0 rtl:lg:translate-x-0"
+         x-bind:class="sidebarClass">
+    <div class="flex h-16 items-center gap-3 border-b border-primary-800 px-5">
+      <img src="{% static 'img/logo-masar.svg' %}" alt="" class="h-9 w-9">
+      <div>
+        <div class="text-lg font-bold text-white">{% translate "Masar" %}</div>
+        <div class="text-xs text-primary-200">{% translate "Business continuity" %}</div>
+      </div>
+    </div>
+    <nav class="space-y-1 p-3" aria-label="{% translate 'Main navigation' %}">
+      {% url 'core:home' as home_url %}
+      <a href="{{ home_url }}" class="nav-link {% if request.path == home_url %}nav-link-active{% endif %}">{% translate "Dashboard" %}</a>
+      <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Business services" %}</span>
+      <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Assessments" %}</span>
+      <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Technical systems" %}</span>
+      <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Risk matrix" %}</span>
+      <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Results" %}</span>
+      <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Reports" %}</span>
+      <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Settings" %}</span>
+    </nav>
+  </aside>
+  <div class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden" x-show="open" x-cloak x-on:click="close"></div>
+
+  <div class="flex min-w-0 flex-1 flex-col">
+    {# Top bar #}
+    <header class="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 lg:px-8">
+      <div class="flex items-center gap-3">
+        <button type="button" class="btn-secondary px-2 lg:hidden" x-on:click="toggle" aria-label="{% translate 'Open menu' %}">☰</button>
+        <span class="font-semibold text-slate-700">{% firstof brand_name _("Masar") %}</span>
+      </div>
+      <form action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" name="language" value="{{ other_language.code }}" class="btn-secondary" lang="{{ other_language.code }}">{{ other_language.name }}</button>
+      </form>
+    </header>
+
+    <main id="main" class="flex-1 px-4 py-6 lg:px-8" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white px-4 py-3 text-xs text-slate-500 lg:px-8">
+      {% translate "Recovery priorities are relative decision support, not an executable recovery schedule." %}
+      <span class="ms-2 text-slate-400">v{{ masar_version }}</span>
+    </footer>
+  </div>
+</div>
+{% endblock %}

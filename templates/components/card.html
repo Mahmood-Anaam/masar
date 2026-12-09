@@ -1,0 +1,5 @@
+{% comment %}Usage: include "components/card.html" with title="..." body="..." {% endcomment %}
+<section class="card">
+  {% if title %}<h2 class="mb-3 text-base">{{ title }}</h2>{% endif %}
+  <div class="text-sm text-slate-600">{{ body }}</div>
+</section>
