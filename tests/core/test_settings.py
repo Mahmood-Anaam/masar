@@ -15,6 +15,8 @@ PROD_ENV = {
 
 
 def _load_prod(monkeypatch, env):
+    # Isolate from a developer's local .env file: only the given environment counts.
+    monkeypatch.setattr("environ.Env.read_env", classmethod(lambda cls, *a, **k: None))
     for key in ["DJANGO_SECRET_KEY", "DJANGO_DEBUG", "DATABASE_URL", "ALLOWED_HOSTS"]:
         monkeypatch.delenv(key, raising=False)
     for key, value in env.items():

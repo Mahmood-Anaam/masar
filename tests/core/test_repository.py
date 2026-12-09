@@ -18,8 +18,8 @@ REQUIRED_TRACKED = [
 @pytest.mark.skipif(shutil.which("git") is None, reason="git not available")
 @pytest.mark.parametrize("relative", REQUIRED_TRACKED)
 def test_deployment_artifacts_are_not_git_ignored(relative):
-    result = subprocess.run(  # noqa: S603, S607 - fixed arguments
-        ["git", "check-ignore", "-q", relative],
+    result = subprocess.run(  # noqa: S603 - fixed arguments
+        [shutil.which("git"), "check-ignore", "-q", relative],
         cwd=Path(settings.BASE_DIR),
         check=False,
     )
