@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Masar ---
+.env
+.venv/
+staticfiles/
+node_modules/
+*.sqlite3
+.ruff_cache/
+.superpowers/
+.playwright/

@@ -1,0 +1,53 @@
+[project]
+name = "masar"
+version = "0.1.0"
+description = "Masar — a decision support system for business continuity and critical service recovery prioritization (TDRP)."
+readme = "README.md"
+license = { text = "See LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.2,<5.3",
+    "psycopg[binary]>=3.2",
+    "django-environ>=0.11",
+    "whitenoise>=6.9",
+    "django-csp>=4.0",
+    "httpx>=0.27",
+    "openpyxl>=3.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "pytest-cov>=6.0",
+    "factory-boy>=3.3",
+    "hypothesis>=6.120",
+    "respx>=0.22",
+    "ruff>=0.8",
+    "pre-commit>=4.0",
+    "pip-audit>=2.7",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["node_modules", "staticfiles", "*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+addopts = "--strict-markers -q"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.coverage.run]
+source = ["masar", "config"]
+omit = ["*/migrations/*", "config/asgi.py"]
