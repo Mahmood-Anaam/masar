@@ -231,3 +231,5 @@ node_modules/
 .ruff_cache/
 .superpowers/
 .playwright/
+# Compiled translations are deployed from the repository (Wasmer does not compile them).
+!locale/**/LC_MESSAGES/*.mo
