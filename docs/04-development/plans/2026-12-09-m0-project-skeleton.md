@@ -88,13 +88,18 @@ def test_pooler_url_disables_server_side_cursors_and_prepared_statements():
     assert cfg["CONN_MAX_AGE"] == 0
     assert cfg["OPTIONS"]["sslmode"] == "require"
 
+
 def test_direct_url_keeps_persistent_connections():
     cfg = build_database_config("postgresql://u:p@localhost:5432/masar")
     assert cfg["DISABLE_SERVER_SIDE_CURSORS"] is False
     assert cfg["CONN_MAX_AGE"] == 60
 
-def test_prod_settings_require_secret_key(monkeypatch):   # import config.settings.prod with env unset
-    ... # expect django.core.exceptions.ImproperlyConfigured
+
+def test_prod_settings_require_secret_key(
+    monkeypatch,
+):  # import config.settings.prod with env unset
+    ...  # expect django.core.exceptions.ImproperlyConfigured
+
 
 def test_prod_settings_security_flags():  # with required env set
     assert prod.DEBUG is False and prod.SECURE_SSL_REDIRECT and prod.SESSION_COOKIE_SECURE
@@ -122,21 +127,28 @@ def test_create_user_has_unusable_password(db):
     u = User.objects.create_user(email="Owner@Example.com", full_name="مالك الخدمة")
     assert u.email == "owner@example.com" and not u.has_usable_password()
 
+
 def test_health_ok(client, db, settings):
     settings.SUPABASE_URL = ""
     r = client.get("/health/")
     assert r.status_code == 200 and r.json()["database"] == "ok"
     assert r.json()["supabase_auth"] == "not_configured"
 
-def test_health_db_down_returns_503(client, monkeypatch):   # patch connection.ensure_connection to raise OperationalError
+
+def test_health_db_down_returns_503(
+    client, monkeypatch
+):  # patch connection.ensure_connection to raise OperationalError
     r = client.get("/health/")
     assert r.status_code == 503 and r.json()["database"] == "error"
     assert "Traceback" not in r.content.decode()
 
+
 def test_health_checks_supabase_auth(client, db, settings, respx_mock):
-    settings.SUPABASE_URL = "https://x.supabase.co"; settings.SUPABASE_ANON_KEY = "anon"
+    settings.SUPABASE_URL = "https://x.supabase.co"
+    settings.SUPABASE_ANON_KEY = "anon"
     respx_mock.get("https://x.supabase.co/auth/v1/health").respond(200, json={})
     assert client.get("/health/").json()["supabase_auth"] == "ok"
+
 
 def test_enable_rls_turns_on_rls_for_public_tables(db):
     call_command("enable_rls")
@@ -158,13 +170,21 @@ def test_enable_rls_turns_on_rls_for_public_tables(db):
 ```python
 def test_root_redirects_to_arabic_by_default(client):
     assert client.get("/").url == "/ar/"
+
+
 def test_root_respects_accept_language_en(client):
     assert client.get("/", HTTP_ACCEPT_LANGUAGE="en").url == "/en/"
+
+
 def test_arabic_page_is_rtl(client):
     html = client.get("/ar/").content.decode()
     assert '<html lang="ar" dir="rtl"' in html and "مسار" in html
+
+
 def test_english_page_is_ltr(client):
     assert '<html lang="en" dir="ltr"' in client.get("/en/").content.decode()
+
+
 def test_language_switch_posts_to_setlang(client):
     r = client.post("/i18n/setlang/", {"language": "en", "next": "/ar/"})
     assert r.url == "/en/"
@@ -190,15 +210,23 @@ def test_base_loads_only_local_assets(client):
     html = client.get("/ar/").content.decode()
     assert "/static/css/app" in html and "/static/vendor/htmx" in html
     assert "cdn" not in html.lower() and "googleapis" not in html
+
+
 def test_templates_use_logical_spacing_only():
     # scan templates/**/*.html for regex r'\b(ml|mr|pl|pr|left|right)-\d'
     assert offending == []
+
+
 def test_user_text_component_sets_dir_auto():
     out = render_to_string("components/user_text.html", {"text": "Payment بوابة الدفع"})
     assert 'dir="auto"' in out
+
+
 def test_styleguide_hidden_in_production(client, settings):
     settings.DEBUG = False
     assert client.get("/ar/styleguide/").status_code == 404
+
+
 def test_404_page_is_bilingual_and_branded(client, settings):
     settings.DEBUG = False
     r = client.get("/en/does-not-exist/")
@@ -217,7 +245,13 @@ def test_404_page_is_bilingual_and_branded(client, settings):
 ```python
 def test_csp_header_restricts_to_self(client):
     csp = client.get("/ar/")["Content-Security-Policy"]
-    assert "default-src 'self'" in csp and "script-src 'self'" in csp and "unsafe-inline" not in csp.split("script-src")[1].split(";")[0]
+    assert (
+        "default-src 'self'" in csp
+        and "script-src 'self'" in csp
+        and "unsafe-inline" not in csp.split("script-src")[1].split(";")[0]
+    )
+
+
 def test_frame_and_referrer_headers(client):
     r = client.get("/ar/")
     assert r["X-Frame-Options"] == "DENY" and r["Referrer-Policy"] == "same-origin"
