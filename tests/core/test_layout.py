@@ -110,3 +110,9 @@ def test_kpi_value_is_isolated_from_page_direction():
     """'9 / 12' must not be reordered to '12 / 9' inside an RTL page."""
     out = render_to_string("components/kpi_card.html", {"label": "x", "value": "9 / 12"})
     assert '<bdi dir="ltr"' in out
+
+
+def test_classes_used_by_javascript_are_compiled():
+    """Classes toggled from static/js/app.js must exist in app.css (mobile menu)."""
+    css = (STATIC_DIR / "css" / "app.css").read_text()
+    assert r".\!translate-x-0" in css
