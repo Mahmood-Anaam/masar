@@ -1,0 +1,53 @@
+"""Operational endpoints."""
+
+import logging
+
+import httpx
+from django.conf import settings
+from django.db import DatabaseError, connection
+from django.http import JsonResponse
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
+
+logger = logging.getLogger(__name__)
+
+
+def _database_status() -> str:
+    try:
+        connection.ensure_connection()
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+        return "ok"
+    except DatabaseError:
+        logger.exception("Health check: database unreachable")
+        return "error"
+
+
+def _supabase_auth_status() -> str:
+    if not settings.SUPABASE_URL:
+        return "not_configured"
+    try:
+        response = httpx.get(
+            f"{settings.SUPABASE_URL}/auth/v1/health",
+            headers={"apikey": settings.SUPABASE_ANON_KEY},
+            timeout=3.0,
+        )
+        return "ok" if response.status_code == 200 else "error"
+    except httpx.HTTPError:
+        logger.exception("Health check: Supabase Auth unreachable")
+        return "error"
+
+
+@never_cache
+@require_GET
+def health(request):
+    database = _database_status()
+    supabase_auth = _supabase_auth_status()
+    healthy = database == "ok" and supabase_auth in {"ok", "not_configured"}
+    body = {
+        "status": "ok" if healthy else "degraded",
+        "database": database,
+        "supabase_auth": supabase_auth,
+        "version": settings.MASAR_VERSION,
+    }
+    return JsonResponse(body, status=200 if database == "ok" else 503)

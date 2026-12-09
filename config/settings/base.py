@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "whitenoise.runserver_nostatic",
     "django.contrib.staticfiles",
     "masar.core",
+    "masar.accounts",
 ]
 
 MIDDLEWARE = [
@@ -66,6 +67,7 @@ DATABASES = {"default": build_database_config(DATABASE_URL)}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # --- Authentication ---------------------------------------------------------------------
+AUTH_USER_MODEL = "accounts.User"
 AUTH_PASSWORD_VALIDATORS: list = []  # passwords are owned by Supabase Auth
 
 # --- Sessions (AUTH-07: 30 minutes idle) ------------------------------------------------
