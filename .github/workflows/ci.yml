@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint, checks and tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: masar
+          POSTGRES_PASSWORD: masar
+          POSTGRES_DB: masar
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U masar"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      DATABASE_URL: postgresql://masar:masar@localhost:5432/masar
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install gettext
+        run: sudo apt-get update -q && sudo apt-get install -y -q gettext
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Django system checks
+        run: uv run python manage.py check
+
+      - name: Migrations are up to date
+        run: uv run python manage.py makemigrations --check --dry-run
+
+      - name: Compiled translations are up to date
+        run: |
+          uv run python manage.py compilemessages --ignore=.venv
+          git diff --exit-code -- locale/
+
+      - name: Tests with coverage
+        run: uv run pytest --cov --cov-report=term-missing --cov-fail-under=85
+
+      - name: Dependency vulnerability audit
+        run: uv export --no-dev --no-hashes --format requirements-txt | uv run pip-audit --strict -r /dev/stdin

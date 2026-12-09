@@ -1,0 +1,55 @@
+/* Masar stylesheet source. Build with `npm run build:css` → static/css/app.css */
+
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/cairo/cairo-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/cairo/cairo-arabic-600-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/cairo/cairo-arabic-700-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/cairo/cairo-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/cairo/cairo-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/cairo/cairo-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/inter/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/inter/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/inter/inter-latin-600-normal.woff2") format("woff2"); }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html[lang="ar"] body { @apply font-arabic; font-size: 15px; line-height: 1.7; }
+  html[lang="en"] body { @apply font-latin; font-size: 14px; line-height: 1.6; }
+  h1, h2, h3, h4 { @apply font-arabic font-bold text-slate-900; }
+  table { font-variant-numeric: tabular-nums; }
+  :focus-visible { @apply outline-none ring-2 ring-primary-500 ring-offset-2; }
+  [x-cloak] { display: none !important; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-primary-700 text-white hover:bg-primary-800; }
+  .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-accent { @apply btn bg-accent text-white hover:bg-accent-dark; }
+  .btn-danger { @apply btn bg-danger text-white hover:opacity-90; }
+  .card { @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .badge-dot { @apply inline-block h-2 w-2 rounded-full; }
+  .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-primary-50 hover:bg-primary-800; }
+  .nav-link-active { @apply bg-primary-800 text-white; }
+  .nav-link-disabled { @apply cursor-not-allowed opacity-50 hover:bg-transparent; }
+  .field-label { @apply mb-1 block text-sm font-semibold text-slate-700; }
+  .field-input { @apply block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-primary-500 focus:ring-primary-500; }
+}

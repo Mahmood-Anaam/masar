@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Masar ---
+.env
+.venv/
+staticfiles/
+node_modules/
+*.sqlite3
+.ruff_cache/
+.superpowers/
+.playwright/
+# Compiled translations are deployed from the repository (Wasmer does not compile them).
+!locale/**/LC_MESSAGES/*.mo
