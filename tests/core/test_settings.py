@@ -45,3 +45,19 @@ def test_wsgi_exposes_app_for_wasmer():
     from config import wsgi
 
     assert wsgi.app is wsgi.application
+
+
+def test_wsgi_application_setting_points_to_wasmer_entrypoint():
+    """Wasmer reads WSGI_APPLICATION and expects a module-level ``app`` (starter template)."""
+    from django.conf import settings
+
+    assert settings.WSGI_APPLICATION == "config.wsgi.app"
+
+
+def test_prod_serves_static_files_without_a_collectstatic_step(monkeypatch):
+    """The Wasmer build may not run collectstatic with production secrets available, so
+    production must not depend on a manifest produced at build time."""
+    prod = _load_prod(monkeypatch, PROD_ENV)
+    assert prod.WHITENOISE_USE_FINDERS is True
+    backend = prod.STORAGES["staticfiles"]["BACKEND"]
+    assert "Manifest" not in backend

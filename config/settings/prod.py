@@ -19,10 +19,15 @@ SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
+# Static files are served by WhiteNoise straight from the app's static directories, so the
+# deployment does not depend on a collectstatic step (the Wasmer build may not have the
+# production secrets). Revisit (manifest storage + long cache) once the build is verified.
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
+WHITENOISE_USE_FINDERS = True
+WHITENOISE_MAX_AGE = 3600
 
 LOGGING["root"]["level"] = env.str("LOG_LEVEL", default="INFO")
 
