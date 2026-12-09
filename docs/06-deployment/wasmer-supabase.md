@@ -22,11 +22,10 @@ GitHub (branch develop / main) ──push──▶ Wasmer Edge (build + run Djan
                                                └──▶ Supabase Auth (HTTPS API)
 ```
 
-- Wasmer detects a Django project from `pyproject.toml` / `requirements.txt` and `manage.py`,
-  installs the dependencies, runs the app through WSGI and runs Django migrations after
-  deploying.
-- The WSGI entrypoint is `config.wsgi:app` (`WSGI_APPLICATION = "config.wsgi.app"`), the
-  convention used by Wasmer's Django starter.
+- Wasmer (Anybuild) detects a Django project, installs the dependencies as WASIX wheels
+  (including a WASIX build of `psycopg-binary`), runs the app with **uvicorn** on the ASGI
+  entrypoint `config.asgi:application`, and runs Django migrations after each deployment.
+- `config.wsgi:app` is also exported (Wasmer's WSGI convention) for alternative setups.
 - Static files (CSS, fonts, JavaScript) are committed to the repository and served by
   WhiteNoise directly from the app's static directories; no `collectstatic` step is required.
 - Every `migrate` automatically enables Row Level Security on all tables, so Supabase's
@@ -37,7 +36,7 @@ GitHub (branch develop / main) ──push──▶ Wasmer Edge (build + run Djan
 | Environment | Wasmer app (suggested name) | Git branch | Supabase project |
 |---|---|---|---|
 | Staging | `masar-staging` | `develop` | `masar` (shared during development) |
-| Production | `masar` | `main` | `masar` (or a dedicated production project before go-live) |
+| Production | `masar` → <https://masar.wasmer.app> | `main` | `masar` (or a dedicated production project before go-live) |
 
 > Recommendation: before go-live, create a separate Supabase project for production so test
 > data and real continuity data never share a database.
@@ -62,13 +61,25 @@ If the database password contains special characters (`@ : / ? # %`), URL-encode
 
 ## 4. Create and connect the Wasmer app
 
-1. Sign in to the Wasmer dashboard and create a new app (or open the existing one).
-2. Open the app's **Git** settings, choose **GitHub**, authorize Wasmer for the repository
-   `Mahmood-Anaam/masar`, and select the branch (`develop` for staging, `main` for
-   production).
-3. Open the app's **Settings → Environment variables / Secrets** and add the variables in
-   §5 **before the first deployment**.
-4. Deploy. Later pushes to the selected branch deploy automatically.
+1. Open <https://wasmer.io/new> → **Import from GitHub** → search `masar` → **Import**.
+   Wasmer imports the repository's **default branch (`main`)**; the import page has no branch
+   selector, so `main` must contain the release to deploy.
+2. **Project preset:** `django`. **Enable Database:** off (Masar uses Supabase).
+3. **Build Settings** (verified on the first deployment, 2026-12-10):
+
+   | Setting | Value |
+   |---|---|
+   | Start Command | **on** — `python -m uvicorn config.asgi:application --host 0.0.0.0 --port 8000` |
+   | Build Command | **off** (Wasmer's default) |
+   | Install Command | **off** (Wasmer's default) |
+
+   Why: Wasmer installs the `[project]` dependencies itself as WASIX (WebAssembly) wheels and
+   adds `uvicorn`; a custom `uv sync` install runs before the project files are copied and
+   fails. Wasmer cannot auto-detect the entrypoint for our `config/` layout ("no main file was
+   detected"), so the start command is required. Migrations run automatically in Wasmer's
+   `after_deploy` step (`python manage.py migrate`, using `DJANGO_SETTINGS_MODULE`).
+4. **Environment variables:** add every variable in §5 before deploying.
+5. Press **Deploy**. Later pushes to `main` deploy automatically.
 
 ## 5. Environment variables
 
@@ -134,6 +145,9 @@ documented in M2:
 |---|---|---|---|
 | 2026-12-09 | Supabase advisors baseline (`get_issues`, all types) | Pass | No issues before any table existed. |
 | 2026-12-09 | Production settings served locally through `config.wsgi:app` | Pass | `/health/` ok, `/ar/` 200, static CSS/fonts/admin assets 200 without `collectstatic`, HTTP → HTTPS redirect, branded 404. |
-| pending | First Wasmer deployment of `develop` | — | Needs stakeholder action §4–§5. |
-| pending | psycopg (binary) runs on Wasmer | — | Fallback: switch dependency to pure-Python `psycopg`. |
-| pending | Post-deploy migrations + RLS on Supabase | — | Verify with checks 7–8. |
+| 2026-12-10 | First deployment attempt (custom install/build commands) | Fail | `uv sync` install ran before `pyproject.toml` was copied; fixed by using Wasmer's default install/build and an explicit start command (§4). |
+| 2026-12-10 | First Wasmer deployment of `main` (v0.1.0) to `https://masar.wasmer.app` | Pass | Build + deploy succeeded. |
+| 2026-12-10 | `/health/` | Pass | `{"status":"ok","database":"ok","supabase_auth":"ok"}` |
+| 2026-12-10 | psycopg on Wasmer | Pass | Wasmer provides `psycopg_binary …+wasix` wheels; no fallback needed (risk R3 retired). |
+| 2026-12-10 | UI checks | Pass | `/ar/` RTL and `/en/` LTR with fonts and CSS, branded Arabic 404. |
+| 2026-12-10 | Post-deploy migrations + RLS (Supabase advisors) | Pass | 10 Django tables created, all with RLS; only informational findings: "RLS enabled, no policy" (intended deny-all for the Data API) and "unused index" (empty database). |
