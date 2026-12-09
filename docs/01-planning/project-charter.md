@@ -55,7 +55,7 @@ procedures, build operational recovery schedules, or make decisions.
 8. Operational dashboard (KPI cards, priority table, filters), technical systems view.
 9. Configuration change impact ("what changed and why" between snapshots).
 10. Role-based access control and a full audit log.
-11. Reports export (planned: PDF / Excel of the priority register).
+11. Dashboard charts and Excel export of registers (no PDF — stakeholder decision 2026-12-09).
 12. Bilingual UI, Supabase Auth (sign-in, invitation, forgot/reset password).
 13. Documentation: technical, user guide, deployment, development history.
 
