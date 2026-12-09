@@ -1,0 +1,20 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ text_direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Masar" %}{% endblock %} · {% translate "Masar" %}</title>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% block body %}
+  <form action="{% url 'set_language' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" name="language" value="{{ other_language.code }}">{{ other_language.name }}</button>
+  </form>
+  {% block content %}{% endblock %}
+  {% endblock %}
+</body>
+</html>

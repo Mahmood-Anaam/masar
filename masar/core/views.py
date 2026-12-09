@@ -6,6 +6,7 @@ import httpx
 from django.conf import settings
 from django.db import DatabaseError, connection
 from django.http import JsonResponse
+from django.shortcuts import render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
@@ -51,3 +52,8 @@ def health(request):
         "version": settings.MASAR_VERSION,
     }
     return JsonResponse(body, status=200 if database == "ok" else 503)
+
+
+def home(request):
+    """Landing page. Replaced by the dashboard in milestone M5."""
+    return render(request, "core/home.html")
