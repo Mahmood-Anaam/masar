@@ -47,7 +47,8 @@ visible to a user who is not authorized to see it.
 | Fonts | **Cairo** (Arabic and Latin) for UI and headings; **Inter** for English body text and tabular numbers | Self-hosted woff2. |
 | i18n | Django gettext, `LocaleMiddleware`, `i18n_patterns` (`/ar/…`, `/en/…`) | Standard, testable. |
 | Excel export | `openpyxl` | Pure Python (works on WASIX). |
-| PDF | Print stylesheet; the browser saves as PDF | Server-side Arabic PDF libraries need native libs (pango/cairo) unavailable on Wasmer. |
+| PDF | **`fpdf2`** (pure Python) with `arabic-reshaper` + pure-Python `python-bidi` 0.4.x, embedded Cairo/Inter TTF fonts; inline preview (`Content-Disposition: inline`) and download | HTML-to-PDF engines (WeasyPrint, wkhtmltopdf) need native libraries unavailable on Wasmer; fpdf2 stack is pure Python. Verified in the M0 spike; fallback = print stylesheet. |
+| Charts | Chart.js 4 (vendored), data delivered as JSON by Django views | Interactive, RTL-aware legends, no external CDN. |
 | Settings | `django-environ` | 12-factor configuration. |
 | Static files | WhiteNoise | As in the Wasmer starter. |
 | Security headers | `django-csp` | Content Security Policy. |
@@ -323,7 +324,7 @@ User-entered text rendered with `dir="auto"`. Contrast ≥ 4.5:1 (WCAG AA).
 | Settings (ADMIN) | Organization profile, units, configuration draft editor (tabs: dimensions, levels & matrix, periods & RTO, criticality classes, thresholds), validation, preview impact, publish |
 | Users (ADMIN) | List, invite, edit roles, deactivate |
 | Audit | Searchable log |
-| Reports | Excel export buttons, print views |
+| Reports | View PDF inline, download PDF, export Excel, print views (fallback) |
 
 Wireframe of the main screen (RTL):
 
@@ -363,6 +364,7 @@ Wireframe of the main screen (RTL):
 
 - **Environments:** local (Docker-free: local PostgreSQL + FakeAuthProvider), staging (Wasmer
   app + Supabase), production (Wasmer app + Supabase).
+- **Continuous deployment:** the GitHub repository is connected to Wasmer Edge; pushes to `main` deploy production. A second Wasmer app connected to `develop` is recommended as staging.
 - **Entrypoint:** `config.wsgi:app` (also exports `application`).
 - **Build:** `collectstatic` during build; Tailwind CSS compiled in development and
   committed (no Node at deploy time); translations `.mo` compiled and committed.
@@ -392,15 +394,15 @@ Wireframe of the main screen (RTL):
 
 | M | Content |
 |---|---|
-| M0 | Project skeleton, tooling, CI, settings, i18n/RTL base layout, design system, **Wasmer + Supabase spike** |
+| M0 | Project skeleton, tooling, CI, settings, i18n/RTL base layout, design system, **Wasmer + Supabase spike** (incl. psycopg and Arabic PDF generation on Wasmer) |
 | M1 | TDRP domain engine + golden tests (no UI) |
 | M2 | Accounts: custom user, roles, Supabase auth flows, user management, audit base |
 | M3 | Organization profile, units, configuration draft/validate/publish, risk matrix |
 | M4 | Services catalogue, assessments + workflow, approval queue |
-| M5 | Prioritization adapter, snapshots, dashboard, explanations |
+| M5 | Prioritization adapter, snapshots, dashboard with charts, explanations |
 | M6 | Technical systems, links, confirmation, system results |
 | M7 | Overrides, snapshot comparison, configuration preview |
-| M8 | Reports (Excel, print), audit log UI, data-quality panel, search normalization |
+| M8 | Reports (PDF view/download, Excel, print), audit log UI, data-quality panel, search normalization |
 | M9 | Seed dataset + scenario catalogue, hardening, performance test, security review |
 | M10 | Documentation (user guide AR/EN, admin guide, deployment runbook), production deployment, `develop → main` PR |
 
@@ -418,7 +420,7 @@ Wireframe of the main screen (RTL):
 3. Criticality from MTPD bands; highest-dimension rule per period; dense ranking with
    visible ties; sort by class → RTO → MTPD.
 4. Snapshots on every recompute; configuration preview before publish.
-5. PDF through print stylesheets (server-side Arabic PDF not feasible on Wasmer).
+5. PDF generated server-side with a pure-Python stack (fpdf2) so it runs on Wasmer; print stylesheet kept as fallback.
 6. Django 5.2 LTS rather than 6.0, for long-term support.
 7. Colours and fonts as in §9.1.
 8. Documentation in English (technical); end-user guide in Arabic and English.
