@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Document status | Draft — awaiting architecture decision |
+| Document status | Approved (architecture decisions recorded in `03-design`) |
 | Phase | Planning |
 | Branch | `develop` |
 | Source of requirements | IS595 report: *A Decision Support System for Business Continuity and Critical Service Recovery Prioritization* (approved) |
@@ -112,5 +112,5 @@ Deployment. Documentation for each phase lives under `docs/0N-<phase>/`.
 
 ## 8. Open decisions
 
-- Architecture approach (presented to stakeholder, pending choice).
-- Tenancy model for reuse by other organizations (pending choice).
+- ~~Architecture approach~~ — decided 2026-12-09: Django monolith + HTMX (see `03-design`).
+- ~~Tenancy model~~ — decided 2026-12-09: one deployment per organization.
