@@ -100,6 +100,12 @@ Settings** with the organization's mail server (host, port, user, password, send
 as `masar@organization.example`). Use an SPF/DKIM-aligned sender so that invitations do not land
 in spam.
 
+Gmail (quick start, used for the first deployment): host `smtp.gmail.com`, **port `587`**
+(STARTTLS), user = the Gmail address, password = a Google *App Password* (requires 2-step
+verification; never the account password). Port `465` did not deliver invitations from Supabase
+in our deployment; `587` did. Gmail limits daily sending and shows the Gmail address as sender,
+so move to the organization's mail server before go-live.
+
 ## 6. Keys used by Masar
 
 | Wasmer variable | Supabase value | Notes |
