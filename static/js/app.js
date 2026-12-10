@@ -7,4 +7,9 @@ document.addEventListener("alpine:init", () => {
     close() { this.open = false; },
     get sidebarClass() { return this.open ? "!translate-x-0" : ""; },
   }));
+  window.Alpine.data("dropdown", () => ({
+    open: false,
+    toggle() { this.open = !this.open; },
+    close() { this.open = false; },
+  }));
 });

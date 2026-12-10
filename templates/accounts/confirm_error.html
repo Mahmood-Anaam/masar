@@ -1,0 +1,13 @@
+{% extends "layouts/auth.html" %}
+{% load i18n %}
+{% block title %}{% translate "Link not valid" %}{% endblock %}
+{% block card %}
+{% if unavailable %}
+  <h1 class="mb-3 text-xl">{% translate "Service temporarily unavailable" %}</h1>
+  <p class="text-sm text-slate-600">{% translate "The sign-in service is temporarily unavailable. Please try again shortly." %}</p>
+{% else %}
+  <h1 class="mb-3 text-xl">{% translate "Link not valid" %}</h1>
+  <p class="text-sm text-slate-600">{% translate "This link is invalid, has already been used or has expired. Request a new one to continue." %}</p>
+{% endif %}
+<a class="btn-primary mt-6 w-full" href="{% url 'accounts:forgot_password' %}">{% translate "Request a new link" %}</a>
+{% endblock %}

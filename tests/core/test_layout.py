@@ -16,8 +16,8 @@ PHYSICAL_TEXT_ALIGN = re.compile(r"\btext-(left|right)\b")
 
 
 @pytest.mark.django_db
-def test_base_loads_only_local_assets(client):
-    html = client.get("/ar/").content.decode()
+def test_base_loads_only_local_assets(logged_in_client):
+    html = logged_in_client.get("/ar/").content.decode()
     assert "/static/css/app.css" in html
     assert "/static/vendor/htmx.min.js" in html
     assert "/static/vendor/alpine-csp.min.js" in html
@@ -71,38 +71,38 @@ def test_badge_component_always_renders_text_label():
 
 
 @pytest.mark.django_db
-def test_app_shell_has_navigation_and_skip_link(client):
-    html = client.get("/ar/").content.decode()
+def test_app_shell_has_navigation_and_skip_link(logged_in_client):
+    html = logged_in_client.get("/ar/").content.decode()
     assert 'href="#main"' in html
     assert "<nav" in html
     assert 'id="main"' in html
 
 
 @pytest.mark.django_db
-def test_styleguide_available_in_debug(client, settings):
+def test_styleguide_available_in_debug(logged_in_client, settings):
     settings.DEBUG = True
-    assert client.get("/ar/styleguide/").status_code == 200
+    assert logged_in_client.get("/ar/styleguide/").status_code == 200
 
 
 @pytest.mark.django_db
-def test_styleguide_hidden_in_production(client, settings):
+def test_styleguide_hidden_in_production(logged_in_client, settings):
     settings.DEBUG = False
-    assert client.get("/ar/styleguide/").status_code == 404
+    assert logged_in_client.get("/ar/styleguide/").status_code == 404
 
 
 @pytest.mark.django_db
-def test_404_page_is_branded_and_localized(client, settings):
+def test_404_page_is_branded_and_localized(logged_in_client, settings):
     settings.DEBUG = False
-    response = client.get("/en/does-not-exist/")
+    response = logged_in_client.get("/en/does-not-exist/")
     assert response.status_code == 404
     html = response.content.decode()
     assert "Masar" in html and 'dir="ltr"' in html
 
 
 @pytest.mark.django_db
-def test_404_page_in_arabic(client, settings):
+def test_404_page_in_arabic(logged_in_client, settings):
     settings.DEBUG = False
-    html = client.get("/ar/does-not-exist/").content.decode()
+    html = logged_in_client.get("/ar/does-not-exist/").content.decode()
     assert "مسار" in html and 'dir="rtl"' in html
 
 

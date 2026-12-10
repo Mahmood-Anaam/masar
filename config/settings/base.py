@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "csp",
     "masar.core",
     "masar.accounts",
+    "masar.audit",
 ]
 
 MIDDLEWARE = [
@@ -39,6 +40,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.auth.middleware.LoginRequiredMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "csp.middleware.CSPMiddleware",
@@ -72,6 +74,11 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # --- Authentication ---------------------------------------------------------------------
 AUTH_USER_MODEL = "accounts.User"
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "core:home"
+# Credentials are verified by Supabase; Django keeps the session. ModelBackend rejects
+# inactive users when a session is loaded, so deactivation takes effect immediately.
+AUTHENTICATION_BACKENDS = ["django.contrib.auth.backends.ModelBackend"]
 AUTH_PASSWORD_VALIDATORS: list = []  # passwords are owned by Supabase Auth
 
 # --- Sessions (AUTH-07: 30 minutes idle) ------------------------------------------------
@@ -125,10 +132,16 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 SUPABASE_URL = env.str("SUPABASE_URL", default="").rstrip("/")
 SUPABASE_ANON_KEY = env.str("SUPABASE_ANON_KEY", default="")
 SUPABASE_SERVICE_ROLE_KEY = env.str("SUPABASE_SERVICE_ROLE_KEY", default="")
+# "supabase" in every deployed environment; "fake" (in-memory) for tests and offline development.
+MASAR_AUTH_PROVIDER = env.str("MASAR_AUTH_PROVIDER", default="") or (
+    "supabase" if SUPABASE_URL else "fake"
+)
 
 # --- Branding / build -------------------------------------------------------------------
 MASAR_BRAND_NAME = env.str("MASAR_BRAND_NAME", default="")
 MASAR_VERSION = env.str("MASAR_VERSION", default="dev")
+# Public base URL, used in links sent by e-mail (e.g. https://masar.wasmer.app).
+MASAR_SITE_URL = env.str("MASAR_SITE_URL", default="")
 
 # --- Logging ----------------------------------------------------------------------------
 LOGGING = {

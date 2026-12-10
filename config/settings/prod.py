@@ -7,6 +7,7 @@ DEBUG = False
 SECRET_KEY = env.str("DJANGO_SECRET_KEY")  # no default: ImproperlyConfigured if missing
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+MASAR_AUTH_PROVIDER = "supabase"  # never the in-memory fake in production
 
 # HTTPS everywhere (Wasmer terminates TLS and forwards the original scheme).
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
