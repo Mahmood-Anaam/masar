@@ -153,3 +153,4 @@ policy, and configure SMTP before go-live.
 | 2026-12-10 | psycopg on Wasmer | Pass | Wasmer provides `psycopg_binary …+wasix` wheels; no fallback needed (risk R3 retired). |
 | 2026-12-10 | UI checks | Pass | `/ar/` RTL and `/en/` LTR with fonts and CSS, branded Arabic 404. |
 | 2026-12-10 | Post-deploy migrations + RLS (Supabase advisors) | Pass | 10 Django tables created, all with RLS; only informational findings: "RLS enabled, no policy" (intended deny-all for the Data API) and "unused index" (empty database). |
+| 2026-12-10 | v0.2.1 configuration | Pass | Wasmer variables `MASAR_SITE_URL` and `MASAR_BOOTSTRAP_ADMIN_EMAIL` (runtime) saved; start command set to `python -m masar.serve`. Build settings apply only to the *next* deployment, so a new deployment of `main` is required after changing them. |
