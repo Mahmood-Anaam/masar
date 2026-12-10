@@ -1,9 +1,9 @@
 """Invite the first administrators of a new Masar installation.
 
 ``MASAR_BOOTSTRAP_ADMIN_EMAIL`` holds one e-mail or a comma-separated list. The command is
-idempotent and safe to run on every start (it is part of the Wasmer start command): it does
-nothing when an active administrator exists or the variable is empty, each address is handled
-independently, and it never stops the web server from starting.
+idempotent and safe to run on every start (``python -m masar.serve`` runs it before the web
+server): it does nothing when an active administrator exists or the variable is empty, each
+address is handled independently, and it never stops the web server from starting.
 """
 
 import os
