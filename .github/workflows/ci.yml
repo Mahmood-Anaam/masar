@@ -61,5 +61,8 @@ jobs:
       - name: Tests with coverage
         run: uv run pytest --cov --cov-report=term-missing --cov-fail-under=85
 
+      - name: TDRP engine coverage (100 % line and branch)
+        run: uv run pytest tests/domain --cov=masar/domain --cov-branch --cov-report=term-missing --cov-fail-under=100
+
       - name: Dependency vulnerability audit
         run: uv export --no-dev --no-hashes --format requirements-txt | uv run pip-audit --strict -r /dev/stdin
