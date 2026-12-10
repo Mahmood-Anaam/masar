@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 05:26+0300\n"
+"POT-Creation-Date: 2026-12-10 03:26+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,41 +22,203 @@ msgstr ""
 msgid "Accounts"
 msgstr "الحسابات"
 
-#: masar/accounts/models.py:39
+#: masar/accounts/forms.py:7
+#| msgid "e-mail"
+msgid "E-mail"
+msgstr "البريد الإلكتروني"
+
+#: masar/accounts/forms.py:18
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: masar/accounts/models.py:42
 msgid "e-mail"
 msgstr "البريد الإلكتروني"
 
-#: masar/accounts/models.py:40
+#: masar/accounts/models.py:43
 msgid "full name"
 msgstr "الاسم الكامل"
 
-#: masar/accounts/models.py:41
+#: masar/accounts/models.py:44
 msgid "Supabase user ID"
 msgstr "معرّف المستخدم في Supabase"
 
-#: masar/accounts/models.py:43
+#: masar/accounts/models.py:46
 msgid "preferred language"
 msgstr "اللغة المفضلة"
 
-#: masar/accounts/models.py:45
+#: masar/accounts/models.py:48
 msgid "active"
 msgstr "نشط"
 
-#: masar/accounts/models.py:46
+#: masar/accounts/models.py:49
 msgid "staff"
 msgstr "موظف دعم"
 
-#: masar/accounts/models.py:47
+#: masar/accounts/models.py:50
 msgid "date joined"
 msgstr "تاريخ الانضمام"
 
-#: masar/accounts/models.py:56
+#: masar/accounts/models.py:59
 msgid "user"
 msgstr "مستخدم"
 
-#: masar/accounts/models.py:57
+#: masar/accounts/models.py:60
 msgid "users"
 msgstr "المستخدمون"
+
+#: masar/accounts/models.py:80
+msgid "role"
+msgstr "الدور"
+
+#: masar/accounts/models.py:84
+msgid "role assignment"
+msgstr "إسناد دور"
+
+#: masar/accounts/models.py:85
+msgid "role assignments"
+msgstr "إسنادات الأدوار"
+
+#: masar/accounts/models.py:103
+msgid "login attempt"
+msgstr "محاولة تسجيل دخول"
+
+#: masar/accounts/models.py:104
+msgid "login attempts"
+msgstr "محاولات تسجيل الدخول"
+
+#: masar/accounts/views.py:17
+msgid "The e-mail or password is incorrect."
+msgstr "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+
+#: masar/accounts/views.py:19
+msgid ""
+"Sign-in is temporarily blocked after too many failed attempts. Try again in "
+"15 minutes."
+msgstr ""
+"تم إيقاف تسجيل الدخول مؤقتًا بسبب كثرة المحاولات غير الناجحة. حاول مرة أخرى "
+"بعد 15 دقيقة."
+
+#: masar/accounts/views.py:22
+msgid ""
+"The sign-in service is temporarily unavailable. Please try again shortly."
+msgstr "خدمة تسجيل الدخول غير متاحة مؤقتًا. يرجى المحاولة بعد قليل."
+
+#: masar/audit/apps.py:8
+msgid "Audit log"
+msgstr "سجل التدقيق"
+
+#: masar/audit/models.py:13
+msgid "Signed in"
+msgstr "تسجيل دخول"
+
+#: masar/audit/models.py:14
+msgid "Failed sign-in"
+msgstr "محاولة دخول فاشلة"
+
+#: masar/audit/models.py:15
+msgid "Signed out"
+msgstr "تسجيل خروج"
+
+#: masar/audit/models.py:16
+msgid "Password reset requested"
+msgstr "طلب إعادة تعيين كلمة المرور"
+
+#: masar/audit/models.py:17
+msgid "Password set"
+msgstr "تعيين كلمة المرور"
+
+#: masar/audit/models.py:18
+msgid "Password changed"
+msgstr "تغيير كلمة المرور"
+
+#: masar/audit/models.py:19
+msgid "User invited"
+msgstr "دعوة مستخدم"
+
+#: masar/audit/models.py:20
+msgid "User updated"
+msgstr "تحديث مستخدم"
+
+#: masar/audit/models.py:21
+msgid "User deactivated"
+msgstr "تعطيل مستخدم"
+
+#: masar/audit/models.py:22
+msgid "User reactivated"
+msgstr "إعادة تفعيل مستخدم"
+
+#: masar/audit/models.py:40
+msgid "actor"
+msgstr "المنفّذ"
+
+#: masar/audit/models.py:42
+#| msgid "e-mail"
+msgid "actor e-mail"
+msgstr "بريد المنفّذ"
+
+#: masar/audit/models.py:43
+#| msgid "active"
+msgid "action"
+msgstr "الإجراء"
+
+#: masar/audit/models.py:44
+msgid "object type"
+msgstr "نوع الكائن"
+
+#: masar/audit/models.py:45
+msgid "object ID"
+msgstr "معرّف الكائن"
+
+#: masar/audit/models.py:46
+msgid "object"
+msgstr "الكائن"
+
+#: masar/audit/models.py:47
+msgid "changes"
+msgstr "التغييرات"
+
+#: masar/audit/models.py:48
+msgid "IP address"
+msgstr "عنوان IP"
+
+#: masar/audit/models.py:49
+msgid "user agent"
+msgstr "المتصفح"
+
+#: masar/audit/models.py:50
+msgid "time"
+msgstr "الوقت"
+
+#: masar/audit/models.py:55
+msgid "audit event"
+msgstr "حدث تدقيق"
+
+#: masar/audit/models.py:56
+msgid "audit events"
+msgstr "أحداث التدقيق"
+
+#: masar/core/permissions.py:18
+msgid "System administrator"
+msgstr "مسؤول النظام"
+
+#: masar/core/permissions.py:19
+msgid "Continuity manager"
+msgstr "مدير الاستمرارية"
+
+#: masar/core/permissions.py:20
+#| msgid "Service name"
+msgid "Service owner"
+msgstr "مالك الخدمة"
+
+#: masar/core/permissions.py:21
+#| msgid "Technical systems"
+msgid "Technical team"
+msgstr "الفريق التقني"
+
+#: masar/core/permissions.py:22
+msgid "Decision maker (read-only)"
+msgstr "متخذ القرار (اطلاع فقط)"
 
 #: templates/400.html:3 templates/400.html:9
 msgid "Bad request"
@@ -65,6 +227,7 @@ msgstr "طلب غير صالح"
 #: templates/400.html:8 templates/403.html:8 templates/404.html:8
 #: templates/500.html:8 templates/base.html:8 templates/core/home.html:6
 #: templates/layouts/app_shell.html:11 templates/layouts/app_shell.html:34
+#: templates/layouts/auth.html:8
 msgid "Masar"
 msgstr "مسار"
 
@@ -100,6 +263,19 @@ msgstr "حدث خطأ ما"
 #: templates/500.html:10
 msgid "An unexpected error occurred. Please try again later."
 msgstr "حدث خطأ غير متوقع. يرجى المحاولة لاحقًا."
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:5
+#: templates/accounts/login.html:13
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: templates/accounts/login.html:6
+msgid "Accounts are created by your administrator."
+msgstr "يتم إنشاء الحسابات من قبل مسؤول النظام."
+
+#: templates/accounts/login.html:15
+msgid "Forgot your password?"
+msgstr "نسيت كلمة المرور؟"
 
 #: templates/base.html:17
 msgid "Skip to main content"
@@ -272,10 +448,19 @@ msgstr "الإعدادات"
 msgid "Open menu"
 msgstr "فتح القائمة"
 
-#: templates/layouts/app_shell.html:48
+#: templates/layouts/app_shell.html:51
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: templates/layouts/app_shell.html:64
 msgid ""
 "Recovery priorities are relative decision support, not an executable "
 "recovery schedule."
 msgstr ""
 "أولويات الاستعادة دعم نسبي لاتخاذ القرار، وليست جدولًا قابلًا للتنفيذ "
 "لعمليات الاستعادة."
+
+#: templates/layouts/auth.html:9
+#| msgid "Business continuity"
+msgid "Business continuity decision support"
+msgstr "دعم القرار لاستمرارية الأعمال"

@@ -4,6 +4,7 @@ import logging
 
 import httpx
 from django.conf import settings
+from django.contrib.auth.decorators import login_not_required
 from django.db import DatabaseError, connection
 from django.http import Http404, JsonResponse
 from django.shortcuts import render
@@ -39,6 +40,7 @@ def _supabase_auth_status() -> str:
         return "error"
 
 
+@login_not_required
 @never_cache
 @require_GET
 def health(request):
@@ -69,6 +71,7 @@ CRITICALITY_SAMPLES = [
 ]
 
 
+@login_not_required
 def styleguide(request):
     """Living design-system reference. Only available when DEBUG is on."""
     if not settings.DEBUG:

@@ -13,8 +13,8 @@ def _directive(csp: str, name: str) -> str:
     return ""
 
 
-def test_csp_restricts_everything_to_self(client):
-    csp = client.get("/ar/")["Content-Security-Policy"]
+def test_csp_restricts_everything_to_self(logged_in_client):
+    csp = logged_in_client.get("/ar/")["Content-Security-Policy"]
     assert "'self'" in _directive(csp, "default-src")
     script = _directive(csp, "script-src")
     assert "'self'" in script
@@ -24,12 +24,12 @@ def test_csp_restricts_everything_to_self(client):
     assert "'none'" in _directive(csp, "object-src")
 
 
-def test_frame_options_and_referrer_policy(client):
-    response = client.get("/ar/")
+def test_frame_options_and_referrer_policy(logged_in_client):
+    response = logged_in_client.get("/ar/")
     assert response["X-Frame-Options"] == "DENY"
     assert response["Referrer-Policy"] == "same-origin"
     assert response["X-Content-Type-Options"] == "nosniff"
 
 
-def test_health_endpoint_also_sends_csp(client):
-    assert "Content-Security-Policy" in client.get("/health/")
+def test_health_endpoint_also_sends_csp(logged_in_client):
+    assert "Content-Security-Policy" in logged_in_client.get("/health/")

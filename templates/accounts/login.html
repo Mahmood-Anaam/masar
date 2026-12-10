@@ -1,0 +1,16 @@
+{% extends "layouts/auth.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
+{% block card %}
+<h1 class="mb-1 text-xl">{% translate "Sign in" %}</h1>
+<p class="mb-5 text-sm text-slate-500">{% translate "Accounts are created by your administrator." %}</p>
+{% if error %}<div class="mb-4">{% include "components/alert.html" with message=error tone="danger" %}</div>{% endif %}
+<form method="post" class="space-y-4" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "components/form_field.html" with field=form.email %}
+  {% include "components/form_field.html" with field=form.password %}
+  <button type="submit" class="btn-primary w-full">{% translate "Sign in" %}</button>
+</form>
+<p class="mt-4 text-center text-sm"><a class="font-semibold text-primary-700 hover:underline" href="#">{% translate "Forgot your password?" %}</a></p>
+{% endblock %}

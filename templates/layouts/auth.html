@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block body %}
+<main id="main" class="flex min-h-full flex-col items-center justify-center px-4 py-10">
+  <div class="mb-6 flex flex-col items-center gap-3 text-center">
+    <img src="{% static 'img/logo-masar.svg' %}" alt="" class="h-14 w-14">
+    <div>
+      <div class="text-2xl font-bold text-primary-800">{% translate "Masar" %}</div>
+      <div class="text-sm text-slate-500">{% firstof brand_name _("Business continuity decision support") %}</div>
+    </div>
+  </div>
+  <div class="card w-full max-w-md">
+    {% block card %}{% endblock %}
+  </div>
+  <form action="{% url 'set_language' %}" method="post" class="mt-6">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" name="language" value="{{ other_language.code }}" class="text-sm font-semibold text-primary-700 hover:underline" lang="{{ other_language.code }}">{{ other_language.name }}</button>
+  </form>
+</main>
+{% endblock %}

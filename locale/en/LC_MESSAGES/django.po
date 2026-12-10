@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 05:26+0300\n"
+"POT-Creation-Date: 2026-12-10 03:26+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,40 +22,195 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: masar/accounts/models.py:39
+#: masar/accounts/forms.py:7
+msgid "E-mail"
+msgstr ""
+
+#: masar/accounts/forms.py:18
+msgid "Password"
+msgstr ""
+
+#: masar/accounts/models.py:42
 msgid "e-mail"
 msgstr ""
 
-#: masar/accounts/models.py:40
+#: masar/accounts/models.py:43
 msgid "full name"
 msgstr ""
 
-#: masar/accounts/models.py:41
+#: masar/accounts/models.py:44
 msgid "Supabase user ID"
 msgstr ""
 
-#: masar/accounts/models.py:43
+#: masar/accounts/models.py:46
 msgid "preferred language"
 msgstr ""
 
-#: masar/accounts/models.py:45
+#: masar/accounts/models.py:48
 msgid "active"
 msgstr ""
 
-#: masar/accounts/models.py:46
+#: masar/accounts/models.py:49
 msgid "staff"
 msgstr ""
 
-#: masar/accounts/models.py:47
+#: masar/accounts/models.py:50
 msgid "date joined"
 msgstr ""
 
-#: masar/accounts/models.py:56
+#: masar/accounts/models.py:59
 msgid "user"
 msgstr ""
 
-#: masar/accounts/models.py:57
+#: masar/accounts/models.py:60
 msgid "users"
+msgstr ""
+
+#: masar/accounts/models.py:80
+msgid "role"
+msgstr ""
+
+#: masar/accounts/models.py:84
+msgid "role assignment"
+msgstr ""
+
+#: masar/accounts/models.py:85
+msgid "role assignments"
+msgstr ""
+
+#: masar/accounts/models.py:103
+msgid "login attempt"
+msgstr ""
+
+#: masar/accounts/models.py:104
+msgid "login attempts"
+msgstr ""
+
+#: masar/accounts/views.py:17
+msgid "The e-mail or password is incorrect."
+msgstr ""
+
+#: masar/accounts/views.py:19
+msgid ""
+"Sign-in is temporarily blocked after too many failed attempts. Try again in "
+"15 minutes."
+msgstr ""
+
+#: masar/accounts/views.py:22
+msgid ""
+"The sign-in service is temporarily unavailable. Please try again shortly."
+msgstr ""
+
+#: masar/audit/apps.py:8
+msgid "Audit log"
+msgstr ""
+
+#: masar/audit/models.py:13
+msgid "Signed in"
+msgstr ""
+
+#: masar/audit/models.py:14
+msgid "Failed sign-in"
+msgstr ""
+
+#: masar/audit/models.py:15
+msgid "Signed out"
+msgstr ""
+
+#: masar/audit/models.py:16
+msgid "Password reset requested"
+msgstr ""
+
+#: masar/audit/models.py:17
+msgid "Password set"
+msgstr ""
+
+#: masar/audit/models.py:18
+msgid "Password changed"
+msgstr ""
+
+#: masar/audit/models.py:19
+msgid "User invited"
+msgstr ""
+
+#: masar/audit/models.py:20
+msgid "User updated"
+msgstr ""
+
+#: masar/audit/models.py:21
+msgid "User deactivated"
+msgstr ""
+
+#: masar/audit/models.py:22
+msgid "User reactivated"
+msgstr ""
+
+#: masar/audit/models.py:40
+msgid "actor"
+msgstr ""
+
+#: masar/audit/models.py:42
+msgid "actor e-mail"
+msgstr ""
+
+#: masar/audit/models.py:43
+msgid "action"
+msgstr ""
+
+#: masar/audit/models.py:44
+msgid "object type"
+msgstr ""
+
+#: masar/audit/models.py:45
+msgid "object ID"
+msgstr ""
+
+#: masar/audit/models.py:46
+msgid "object"
+msgstr ""
+
+#: masar/audit/models.py:47
+msgid "changes"
+msgstr ""
+
+#: masar/audit/models.py:48
+msgid "IP address"
+msgstr ""
+
+#: masar/audit/models.py:49
+msgid "user agent"
+msgstr ""
+
+#: masar/audit/models.py:50
+msgid "time"
+msgstr ""
+
+#: masar/audit/models.py:55
+msgid "audit event"
+msgstr ""
+
+#: masar/audit/models.py:56
+msgid "audit events"
+msgstr ""
+
+#: masar/core/permissions.py:18
+msgid "System administrator"
+msgstr ""
+
+#: masar/core/permissions.py:19
+msgid "Continuity manager"
+msgstr ""
+
+#: masar/core/permissions.py:20
+msgid "Service owner"
+msgstr ""
+
+#: masar/core/permissions.py:21
+msgid "Technical team"
+msgstr ""
+
+#: masar/core/permissions.py:22
+msgid "Decision maker (read-only)"
 msgstr ""
 
 #: templates/400.html:3 templates/400.html:9
@@ -65,6 +220,7 @@ msgstr ""
 #: templates/400.html:8 templates/403.html:8 templates/404.html:8
 #: templates/500.html:8 templates/base.html:8 templates/core/home.html:6
 #: templates/layouts/app_shell.html:11 templates/layouts/app_shell.html:34
+#: templates/layouts/auth.html:8
 msgid "Masar"
 msgstr ""
 
@@ -99,6 +255,19 @@ msgstr ""
 
 #: templates/500.html:10
 msgid "An unexpected error occurred. Please try again later."
+msgstr ""
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:5
+#: templates/accounts/login.html:13
+msgid "Sign in"
+msgstr ""
+
+#: templates/accounts/login.html:6
+msgid "Accounts are created by your administrator."
+msgstr ""
+
+#: templates/accounts/login.html:15
+msgid "Forgot your password?"
 msgstr ""
 
 #: templates/base.html:17
@@ -272,8 +441,16 @@ msgstr ""
 msgid "Open menu"
 msgstr ""
 
-#: templates/layouts/app_shell.html:48
+#: templates/layouts/app_shell.html:51
+msgid "Sign out"
+msgstr ""
+
+#: templates/layouts/app_shell.html:64
 msgid ""
 "Recovery priorities are relative decision support, not an executable "
 "recovery schedule."
+msgstr ""
+
+#: templates/layouts/auth.html:9
+msgid "Business continuity decision support"
 msgstr ""
