@@ -152,3 +152,12 @@ def test_fingerprint_depends_on_config_and_date():
 def test_system_lookup_raises_for_unknown_code():
     with pytest.raises(KeyError):
         run().system("NOPE")
+
+
+def test_link_to_unknown_system_does_not_count_as_a_dependency():
+    from masar.domain.tdrp import LinkInput
+
+    links = (*LINKS, LinkInput(SERVICES["S04"].service_id, 999))
+    result = run(links=links)
+    assert WarningCode.NO_DEPENDENCIES in result.service("S04").warnings
+    assert result.unknown_links == (LinkInput(4, 999),)

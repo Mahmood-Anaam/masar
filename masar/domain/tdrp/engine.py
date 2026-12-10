@@ -50,7 +50,9 @@ def evaluate(
 
     outcomes = [evaluate_service(config, service, today) for service in services]
     if links is not None:
-        outcomes = _add_no_dependencies(outcomes, links)
+        known_systems = {s.system_id for s in systems}
+        confirmed = [link for link in links if link.system_id in known_systems]
+        outcomes = _add_no_dependencies(outcomes, confirmed)
     ranked = rank_services(config, outcomes)
 
     system_results: tuple = ()
