@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 03:29+0300\n"
+"POT-Creation-Date: 2026-12-10 03:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,44 +22,63 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: masar/accounts/forms.py:7 masar/accounts/forms.py:37
+#: masar/accounts/forms.py:11 masar/accounts/forms.py:41
+#: masar/accounts/forms.py:113 templates/accounts/profile.html:8
+#: templates/accounts/users/list.html:28
 msgid "E-mail"
 msgstr ""
 
-#: masar/accounts/forms.py:18
+#: masar/accounts/forms.py:22
 msgid "Password"
 msgstr ""
 
-#: masar/accounts/forms.py:48
+#: masar/accounts/forms.py:52
 msgid "New password"
 msgstr ""
 
-#: masar/accounts/forms.py:51
+#: masar/accounts/forms.py:55
 msgid "At least 12 characters, including at least one letter and one digit."
 msgstr ""
 
-#: masar/accounts/forms.py:54
+#: masar/accounts/forms.py:58
 msgid "Confirm new password"
 msgstr ""
 
-#: masar/accounts/forms.py:61
+#: masar/accounts/forms.py:65
 msgid "The password must be at least 12 characters long."
 msgstr ""
 
-#: masar/accounts/forms.py:63
+#: masar/accounts/forms.py:67
 msgid "The password must contain at least one letter."
 msgstr ""
 
-#: masar/accounts/forms.py:65
+#: masar/accounts/forms.py:69
 msgid "The password must contain at least one digit."
 msgstr ""
 
-#: masar/accounts/forms.py:73
+#: masar/accounts/forms.py:77
 msgid "The two passwords do not match."
 msgstr ""
 
-#: masar/accounts/forms.py:79
+#: masar/accounts/forms.py:83
 msgid "Current password"
+msgstr ""
+
+#: masar/accounts/forms.py:90
+msgid "Full name"
+msgstr ""
+
+#: masar/accounts/forms.py:96
+msgid "Preferred language"
+msgstr ""
+
+#: masar/accounts/forms.py:104 templates/accounts/profile.html:9
+#: templates/accounts/users/list.html:29
+msgid "Roles"
+msgstr ""
+
+#: masar/accounts/forms.py:107
+msgid "Select at least one role."
 msgstr ""
 
 #: masar/accounts/models.py:42
@@ -118,6 +137,58 @@ msgstr ""
 msgid "login attempts"
 msgstr ""
 
+#: masar/accounts/user_views.py:17
+msgid "A user with this e-mail already exists."
+msgstr ""
+
+#: masar/accounts/user_views.py:19
+msgid ""
+"This e-mail is already registered in the identity service. Contact technical "
+"support."
+msgstr ""
+
+#: masar/accounts/user_views.py:22 masar/accounts/views.py:24
+#: masar/accounts/views.py:76 templates/accounts/confirm_error.html:7
+msgid ""
+"The sign-in service is temporarily unavailable. Please try again shortly."
+msgstr ""
+
+#: masar/accounts/user_views.py:25
+msgid ""
+"This is the last active administrator; assign another administrator first."
+msgstr ""
+
+#: masar/accounts/user_views.py:28
+msgid ""
+"This user has already activated the account. Ask them to use 'Forgot your "
+"password?'."
+msgstr ""
+
+#: masar/accounts/user_views.py:72
+#, python-format
+msgid "Invitation sent to %(email)s."
+msgstr ""
+
+#: masar/accounts/user_views.py:100
+msgid "User updated."
+msgstr ""
+
+#: masar/accounts/user_views.py:119
+msgid "User deactivated."
+msgstr ""
+
+#: masar/accounts/user_views.py:125
+msgid "User reactivated."
+msgstr ""
+
+#: masar/accounts/user_views.py:131
+msgid "Invitation sent again."
+msgstr ""
+
+#: masar/accounts/user_views.py:147
+msgid "Profile updated."
+msgstr ""
+
 #: masar/accounts/views.py:19
 msgid "The e-mail or password is incorrect."
 msgstr ""
@@ -126,12 +197,6 @@ msgstr ""
 msgid ""
 "Sign-in is temporarily blocked after too many failed attempts. Try again in "
 "15 minutes."
-msgstr ""
-
-#: masar/accounts/views.py:24 masar/accounts/views.py:76
-#: templates/accounts/confirm_error.html:7
-msgid ""
-"The sign-in service is temporarily unavailable. Please try again shortly."
 msgstr ""
 
 #: masar/accounts/views.py:78
@@ -264,7 +329,7 @@ msgstr ""
 
 #: templates/400.html:8 templates/403.html:8 templates/404.html:8
 #: templates/500.html:8 templates/base.html:8 templates/core/home.html:6
-#: templates/layouts/app_shell.html:11 templates/layouts/app_shell.html:34
+#: templates/layouts/app_shell.html:11 templates/layouts/app_shell.html:38
 #: templates/layouts/auth.html:8
 msgid "Masar"
 msgstr ""
@@ -305,7 +370,7 @@ msgstr ""
 #: templates/accounts/change_password.html:3
 #: templates/accounts/change_password.html:6
 #: templates/accounts/change_password.html:14
-#: templates/layouts/app_shell.html:49
+#: templates/accounts/profile.html:20 templates/layouts/app_shell.html:54
 msgid "Change password"
 msgstr ""
 
@@ -360,6 +425,16 @@ msgstr ""
 msgid "Accounts are created by your administrator."
 msgstr ""
 
+#: templates/accounts/profile.html:3 templates/accounts/profile.html:6
+#: templates/layouts/app_shell.html:53
+msgid "My profile"
+msgstr ""
+
+#: templates/accounts/profile.html:19 templates/accounts/users/edit.html:16
+#: templates/core/styleguide.html:40
+msgid "Save"
+msgstr ""
+
 #: templates/accounts/set_password.html:3
 #: templates/accounts/set_password.html:5
 msgid "Set your password"
@@ -367,6 +442,97 @@ msgstr ""
 
 #: templates/accounts/set_password.html:12
 msgid "Save password and sign in"
+msgstr ""
+
+#: templates/accounts/users/edit.html:3 templates/accounts/users/edit.html:6
+msgid "Edit user"
+msgstr ""
+
+#: templates/accounts/users/edit.html:17
+#: templates/accounts/users/invite.html:18 templates/core/styleguide.html:41
+msgid "Cancel"
+msgstr ""
+
+#: templates/accounts/users/invite.html:3
+#: templates/accounts/users/invite.html:6 templates/accounts/users/list.html:8
+msgid "Invite user"
+msgstr ""
+
+#: templates/accounts/users/invite.html:7
+msgid "The user receives an e-mail to set a password and activate the account."
+msgstr ""
+
+#: templates/accounts/users/invite.html:17
+msgid "Send invitation"
+msgstr ""
+
+#: templates/accounts/users/list.html:3 templates/accounts/users/list.html:7
+#: templates/layouts/app_shell.html:27
+msgid "Users"
+msgstr ""
+
+#: templates/accounts/users/list.html:11
+msgid "Search by name or e-mail"
+msgstr ""
+
+#: templates/accounts/users/list.html:12
+msgid "Role"
+msgstr ""
+
+#: templates/accounts/users/list.html:13
+msgid "All roles"
+msgstr ""
+
+#: templates/accounts/users/list.html:16 templates/accounts/users/list.html:30
+msgid "Status"
+msgstr ""
+
+#: templates/accounts/users/list.html:17
+msgid "All statuses"
+msgstr ""
+
+#: templates/accounts/users/list.html:18 templates/accounts/users/list.html:43
+msgid "Active"
+msgstr ""
+
+#: templates/accounts/users/list.html:19 templates/accounts/users/list.html:41
+msgid "Inactive"
+msgstr ""
+
+#: templates/accounts/users/list.html:21
+msgid "Filter"
+msgstr ""
+
+#: templates/accounts/users/list.html:27
+msgid "Name"
+msgstr ""
+
+#: templates/accounts/users/list.html:31
+msgid "Actions"
+msgstr ""
+
+#: templates/accounts/users/list.html:42
+msgid "Invited"
+msgstr ""
+
+#: templates/accounts/users/list.html:47
+msgid "Edit"
+msgstr ""
+
+#: templates/accounts/users/list.html:49
+msgid "Resend invite"
+msgstr ""
+
+#: templates/accounts/users/list.html:52
+msgid "Deactivate"
+msgstr ""
+
+#: templates/accounts/users/list.html:54
+msgid "Reactivate"
+msgstr ""
+
+#: templates/accounts/users/list.html:60
+msgid "No users match the filters."
 msgstr ""
 
 #: templates/base.html:17
@@ -430,14 +596,6 @@ msgstr ""
 
 #: templates/core/styleguide.html:38
 msgid "Buttons and badges"
-msgstr ""
-
-#: templates/core/styleguide.html:40
-msgid "Save"
-msgstr ""
-
-#: templates/core/styleguide.html:41
-msgid "Cancel"
 msgstr ""
 
 #: templates/core/styleguide.html:42
@@ -536,15 +694,15 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: templates/layouts/app_shell.html:33
+#: templates/layouts/app_shell.html:37
 msgid "Open menu"
 msgstr ""
 
-#: templates/layouts/app_shell.html:52
+#: templates/layouts/app_shell.html:57
 msgid "Sign out"
 msgstr ""
 
-#: templates/layouts/app_shell.html:68
+#: templates/layouts/app_shell.html:73
 msgid ""
 "Recovery priorities are relative decision support, not an executable "
 "recovery schedule."

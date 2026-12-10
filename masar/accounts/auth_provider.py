@@ -281,13 +281,13 @@ class FakeAuthProvider:
         self._ensure_available()
         email = email.strip().lower()
         if email in self.users:
-            raise UserAlreadyRegistered("This e-mail is already registered.")
+            if self.users[email]["password"] is not None:
+                raise UserAlreadyRegistered("This e-mail is already registered.")
+            self._send(email, "invite", redirect_to)  # unconfirmed: re-send the invitation
+            return self.users[email]["id"]
         uid = self.add_user(email)
         self._send(email, "invite", redirect_to)
         return uid
-
-    def resend_invite(self, email: str, redirect_to: str) -> None:
-        self._send(email.strip().lower(), "invite", redirect_to)
 
     def verify_email_token(self, token_hash: str, token_type: str) -> AuthSession:
         self._ensure_available()

@@ -235,9 +235,12 @@ def test_fake_banned_user_cannot_sign_in():
 
 def test_fake_duplicate_invite_and_weak_password_and_outage():
     fake = FakeAuthProvider()
-    fake.invite("a@example.com", "u", {})
+    uid = fake.invite("a@example.com", "u", {})
+    assert fake.invite("a@example.com", "u", {}) == uid  # unconfirmed: invitation re-sent
+    assert len(fake.sent_emails) == 2
+    fake.add_user("done@example.com", "Valid-pass-123")
     with pytest.raises(UserAlreadyRegistered):
-        fake.invite("a@example.com", "u", {})
+        fake.invite("done@example.com", "u", {})
     session = fake.verify_email_token(fake.sent_emails[-1]["token_hash"], "invite")
     with pytest.raises(WeakPassword):
         fake.update_password(session.access_token, "short")

@@ -1,6 +1,10 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from masar.core.permissions import Role
+
+from .models import User
+
 
 class LoginForm(forms.Form):
     email = forms.EmailField(
@@ -79,3 +83,42 @@ class ChangePasswordForm(NewPasswordForm):
         label=_("Current password"), strip=False, widget=_password_widget("current-password")
     )
     field_order = ["current_password", "password1", "password2"]
+
+
+class _UserDetailsForm(forms.Form):
+    full_name = forms.CharField(
+        label=_("Full name"),
+        max_length=150,
+        required=False,
+        widget=forms.TextInput(attrs={"class": "field-input", "dir": "auto"}),
+    )
+    preferred_language = forms.ChoiceField(
+        label=_("Preferred language"),
+        choices=User.Language.choices,
+        widget=forms.Select(attrs={"class": "field-input"}),
+    )
+
+
+class UserRolesMixin(forms.Form):
+    roles = forms.MultipleChoiceField(
+        label=_("Roles"),
+        choices=Role.choices,
+        widget=forms.CheckboxSelectMultiple,
+        error_messages={"required": _("Select at least one role.")},
+    )
+
+
+class InviteUserForm(UserRolesMixin, _UserDetailsForm):
+    email = forms.EmailField(
+        label=_("E-mail"),
+        widget=forms.EmailInput(attrs={"class": "field-input", "dir": "ltr"}),
+    )
+    field_order = ["email", "full_name", "preferred_language", "roles"]
+
+
+class UserEditForm(UserRolesMixin, _UserDetailsForm):
+    field_order = ["full_name", "preferred_language", "roles"]
+
+
+class ProfileForm(_UserDetailsForm):
+    pass

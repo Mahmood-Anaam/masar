@@ -8,12 +8,14 @@ from datetime import datetime, timedelta
 
 from django.conf import settings
 from django.contrib.auth import login, logout
+from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.urls import reverse
 from django.utils import timezone
 
 from masar.audit.models import AuditAction
 from masar.audit.services import client_ip, record
+from masar.core.permissions import Action, Role, can
 
 from . import throttle
 from .auth_provider import (
@@ -23,10 +25,11 @@ from .auth_provider import (
     InvalidToken,
     ProviderUnavailable,
     RateLimited,
+    UserAlreadyRegistered,
     WeakPassword,
     get_auth_provider,
 )
-from .models import User
+from .models import User, UserRole
 
 MODEL_BACKEND = "django.contrib.auth.backends.ModelBackend"
 
@@ -224,3 +227,149 @@ def change_password(request, current_password: str, new_password: str) -> None:
     finally:
         provider.sign_out(session.access_token)
     record(AuditAction.PASSWORD_CHANGED, actor=user, obj=user, request=request)
+
+
+# --- User management (ADMIN) --------------------------------------------------------------------
+
+
+class UserManagementError(Exception):
+    """``code``: duplicate, already_registered, unavailable, last_admin, already_active."""
+
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(code)
+
+
+def _require(actor, action: Action) -> None:
+    if not can(actor, action):
+        raise PermissionDenied
+
+
+def _snapshot(user: User) -> dict:
+    return {
+        "full_name": user.full_name,
+        "roles": sorted(user.role_assignments.values_list("role", flat=True)),
+        "preferred_language": user.preferred_language,
+        "is_active": user.is_active,
+    }
+
+
+def _set_roles(user: User, roles) -> None:
+    user.role_assignments.exclude(role__in=roles).delete()
+    for role in roles:
+        UserRole.objects.get_or_create(user=user, role=role)
+    user.__dict__.pop("roles", None)  # reset cached_property
+
+
+def _other_active_admins(user: User) -> bool:
+    return (
+        User.objects.filter(is_active=True, role_assignments__role=Role.ADMIN)
+        .exclude(pk=user.pk)
+        .exists()
+    )
+
+
+def invite_user(actor, *, email: str, full_name: str, roles, language: str, request=None) -> User:
+    _require(actor, Action.MANAGE_USERS)
+    email = email.strip().lower()
+    if User.objects.filter(email__iexact=email).exists():
+        raise UserManagementError("duplicate")
+    with transaction.atomic():
+        user = User.objects.create_user(
+            email=email, full_name=full_name.strip(), preferred_language=language
+        )
+        _set_roles(user, roles)
+        try:
+            uid = get_auth_provider().invite(email, confirm_url(request), {"full_name": full_name})
+        except UserAlreadyRegistered:
+            transaction.set_rollback(True)
+            raise UserManagementError("already_registered") from None
+        except AuthError:
+            transaction.set_rollback(True)
+            raise UserManagementError("unavailable") from None
+        user.supabase_uid = uid
+        user.save(update_fields=["supabase_uid"])
+        record(
+            AuditAction.USER_INVITED,
+            actor=actor,
+            obj=user,
+            changes={"roles": sorted(roles), "preferred_language": language},
+            request=request,
+        )
+    return user
+
+
+def resend_invite(actor, user: User, request=None) -> None:
+    _require(actor, Action.MANAGE_USERS)
+    try:
+        get_auth_provider().invite(user.email, confirm_url(request), {"full_name": user.full_name})
+    except UserAlreadyRegistered:
+        raise UserManagementError("already_active") from None
+    except AuthError:
+        raise UserManagementError("unavailable") from None
+    record(
+        AuditAction.USER_INVITED, actor=actor, obj=user, changes={"resent": True}, request=request
+    )
+
+
+def update_user(actor, user: User, *, full_name: str, roles, language: str, request=None) -> User:
+    _require(actor, Action.MANAGE_USERS)
+    if Role.ADMIN not in roles and user.has_role(Role.ADMIN) and not _other_active_admins(user):
+        raise UserManagementError("last_admin")
+    with transaction.atomic():
+        before = _snapshot(user)
+        user.full_name = full_name.strip()
+        user.preferred_language = language
+        user.save(update_fields=["full_name", "preferred_language"])
+        _set_roles(user, roles)
+        record(
+            AuditAction.USER_UPDATED,
+            actor=actor,
+            obj=user,
+            changes={"before": before, "after": _snapshot(user)},
+            request=request,
+        )
+    return user
+
+
+def _set_active(actor, user: User, active: bool, request=None) -> None:
+    _require(actor, Action.MANAGE_USERS)
+    if not active and user.has_role(Role.ADMIN) and not _other_active_admins(user):
+        raise UserManagementError("last_admin")
+    if user.supabase_uid is not None:
+        try:
+            get_auth_provider().set_banned(user.supabase_uid, not active)
+        except AuthError:
+            raise UserManagementError("unavailable") from None
+    with transaction.atomic():
+        user.is_active = active
+        user.save(update_fields=["is_active"])
+        record(
+            AuditAction.USER_REACTIVATED if active else AuditAction.USER_DEACTIVATED,
+            actor=actor,
+            obj=user,
+            request=request,
+        )
+
+
+def deactivate_user(actor, user: User, request=None) -> None:
+    _set_active(actor, user, False, request)
+
+
+def reactivate_user(actor, user: User, request=None) -> None:
+    _set_active(actor, user, True, request)
+
+
+def update_profile(user: User, *, full_name: str, language: str, request=None) -> User:
+    before = _snapshot(user)
+    user.full_name = full_name.strip()
+    user.preferred_language = language
+    user.save(update_fields=["full_name", "preferred_language"])
+    record(
+        AuditAction.USER_UPDATED,
+        actor=user,
+        obj=user,
+        changes={"before": before, "after": _snapshot(user), "self_service": True},
+        request=request,
+    )
+    return user

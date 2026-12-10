@@ -23,6 +23,6 @@ urlpatterns = [
 
 urlpatterns += i18n_patterns(
     path("", include((core_pages, "core"))),
-    path("auth/", include("masar.accounts.urls")),
+    path("", include("masar.accounts.urls")),
     prefix_default_language=True,
 )

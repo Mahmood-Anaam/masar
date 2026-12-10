@@ -22,6 +22,10 @@
       <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Results" %}</span>
       <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Reports" %}</span>
       <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Settings" %}</span>
+      {% if can.manage_users %}
+      {% url 'accounts:user_list' as users_url %}
+      <a href="{{ users_url }}" class="nav-link {% if request.path|slice:':10' == users_url|slice:':10' %}nav-link-active{% endif %}">{% translate "Users" %}</a>
+      {% endif %}
     </nav>
   </aside>
   <div class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden" x-show="open" x-cloak x-on:click="close"></div>
@@ -46,7 +50,8 @@
           </button>
           <div class="absolute end-0 z-30 mt-2 w-56 rounded-lg border border-slate-200 bg-white p-2 shadow-lg" x-show="open" x-cloak x-on:click.outside="close">
             <div class="border-b border-slate-100 px-3 pb-2 text-xs text-slate-500" dir="ltr">{{ user.email }}</div>
-            <a href="{% url 'accounts:change_password' %}" class="mt-2 block rounded-md px-3 py-2 text-sm hover:bg-slate-50">{% translate "Change password" %}</a>
+            <a href="{% url 'accounts:profile' %}" class="mt-2 block rounded-md px-3 py-2 text-sm hover:bg-slate-50">{% translate "My profile" %}</a>
+            <a href="{% url 'accounts:change_password' %}" class="block rounded-md px-3 py-2 text-sm hover:bg-slate-50">{% translate "Change password" %}</a>
             <form action="{% url 'accounts:logout' %}" method="post" class="pt-1">
               {% csrf_token %}
               <button type="submit" class="w-full rounded-md px-3 py-2 text-start text-sm text-danger hover:bg-danger-light">{% translate "Sign out" %}</button>
