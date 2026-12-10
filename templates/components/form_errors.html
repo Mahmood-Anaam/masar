@@ -1,0 +1,1 @@
+{% for error in form.non_field_errors %}<div class="mb-4">{% include "components/alert.html" with message=error tone="danger" %}</div>{% endfor %}

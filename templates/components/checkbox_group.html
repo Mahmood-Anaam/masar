@@ -1,0 +1,12 @@
+{% comment %}Usage: include "components/checkbox_group.html" with field=form.roles {% endcomment %}
+<fieldset class="space-y-2">
+  <legend class="field-label">{{ field.label }}</legend>
+  <div class="grid gap-2 sm:grid-cols-2">
+    {% for option in field %}
+    <label class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm hover:bg-slate-50">
+      {{ option.tag }} <span>{{ option.choice_label }}</span>
+    </label>
+    {% endfor %}
+  </div>
+  {% for error in field.errors %}<p class="text-xs font-semibold text-danger">{{ error }}</p>{% endfor %}
+</fieldset>

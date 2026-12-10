@@ -1,0 +1,22 @@
+{% extends "layouts/app_shell.html" %}
+{% load i18n %}
+{% block title %}{% translate "Edit user" %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-2xl">
+  <h1 class="mb-1 text-2xl">{% translate "Edit user" %}</h1>
+  <p class="mb-4 text-sm text-slate-500" dir="ltr">{{ target.email }}</p>
+  <section class="card">
+    {% include "components/form_errors.html" %}
+    <form method="post" class="space-y-4" novalidate>
+      {% csrf_token %}
+      {% include "components/form_field.html" with field=form.full_name %}
+      {% include "components/form_field.html" with field=form.preferred_language %}
+      {% include "components/checkbox_group.html" with field=form.roles %}
+      <div class="flex gap-2">
+        <button type="submit" class="btn-primary">{% translate "Save" %}</button>
+        <a href="{% url 'accounts:user_list' %}" class="btn-secondary">{% translate "Cancel" %}</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

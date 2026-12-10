@@ -1,0 +1,25 @@
+{% extends "layouts/app_shell.html" %}
+{% load i18n %}
+{% block title %}{% translate "My profile" %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-2xl space-y-4">
+  <h1 class="text-2xl">{% translate "My profile" %}</h1>
+  <section class="card space-y-2 text-sm">
+    <div><span class="text-slate-500">{% translate "E-mail" %}:</span> <span dir="ltr">{{ user.email }}</span></div>
+    <div class="flex flex-wrap items-center gap-1"><span class="text-slate-500">{% translate "Roles" %}:</span>
+      {% for ra in user.role_assignments.all %}{% include "components/badge.html" with label=ra.get_role_display tone="primary" %}{% endfor %}
+    </div>
+  </section>
+  <section class="card">
+    <form method="post" class="space-y-4" novalidate>
+      {% csrf_token %}
+      {% include "components/form_field.html" with field=form.full_name %}
+      {% include "components/form_field.html" with field=form.preferred_language %}
+      <div class="flex gap-2">
+        <button type="submit" class="btn-primary">{% translate "Save" %}</button>
+        <a href="{% url 'accounts:change_password' %}" class="btn-secondary">{% translate "Change password" %}</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}
