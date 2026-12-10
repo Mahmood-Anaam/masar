@@ -11,8 +11,14 @@ def test_root_redirects_to_arabic_by_default(logged_in_client):
     assert response.url == "/ar/"
 
 
-def test_root_respects_accept_language_english(logged_in_client):
-    assert logged_in_client.get("/", HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9").url == "/en/"
+def test_root_uses_organization_default_over_browser_language(logged_in_client):
+    # Without an explicit choice the organization's default language (ar) wins (ORG-01).
+    assert logged_in_client.get("/", HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9").url == "/ar/"
+
+
+def test_root_respects_explicit_language_choice(logged_in_client, settings):
+    logged_in_client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
+    assert logged_in_client.get("/", HTTP_ACCEPT_LANGUAGE="ar").url == "/en/"
 
 
 def test_unsupported_language_falls_back_to_arabic(logged_in_client):

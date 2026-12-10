@@ -248,6 +248,7 @@ def _require(actor, action: Action) -> None:
 def _snapshot(user: User) -> dict:
     return {
         "full_name": user.full_name,
+        "org_unit": user.org_unit.code if user.org_unit_id else None,
         "roles": sorted(user.role_assignments.values_list("role", flat=True)),
         "preferred_language": user.preferred_language,
         "is_active": user.is_active,
@@ -269,14 +270,16 @@ def _other_active_admins(user: User) -> bool:
     )
 
 
-def invite_user(actor, *, email: str, full_name: str, roles, language: str, request=None) -> User:
+def invite_user(
+    actor, *, email: str, full_name: str, roles, language: str, org_unit=None, request=None
+) -> User:
     _require(actor, Action.MANAGE_USERS)
     email = email.strip().lower()
     if User.objects.filter(email__iexact=email).exists():
         raise UserManagementError("duplicate")
     with transaction.atomic():
         user = User.objects.create_user(
-            email=email, full_name=full_name.strip(), preferred_language=language
+            email=email, full_name=full_name.strip(), preferred_language=language, org_unit=org_unit
         )
         _set_roles(user, roles)
         try:
@@ -293,7 +296,11 @@ def invite_user(actor, *, email: str, full_name: str, roles, language: str, requ
             AuditAction.USER_INVITED,
             actor=actor,
             obj=user,
-            changes={"roles": sorted(roles), "preferred_language": language},
+            changes={
+                "roles": sorted(roles),
+                "preferred_language": language,
+                "org_unit": org_unit.code if org_unit else None,
+            },
             request=request,
         )
     return user
@@ -312,7 +319,19 @@ def resend_invite(actor, user: User, request=None) -> None:
     )
 
 
-def update_user(actor, user: User, *, full_name: str, roles, language: str, request=None) -> User:
+_UNCHANGED = object()
+
+
+def update_user(
+    actor,
+    user: User,
+    *,
+    full_name: str,
+    roles,
+    language: str,
+    org_unit=_UNCHANGED,
+    request=None,
+) -> User:
     _require(actor, Action.MANAGE_USERS)
     if Role.ADMIN not in roles and user.has_role(Role.ADMIN) and not _other_active_admins(user):
         raise UserManagementError("last_admin")
@@ -320,7 +339,11 @@ def update_user(actor, user: User, *, full_name: str, roles, language: str, requ
         before = _snapshot(user)
         user.full_name = full_name.strip()
         user.preferred_language = language
-        user.save(update_fields=["full_name", "preferred_language"])
+        fields = ["full_name", "preferred_language"]
+        if org_unit is not _UNCHANGED:
+            user.org_unit = org_unit
+            fields.append("org_unit")
+        user.save(update_fields=fields)
         _set_roles(user, roles)
         record(
             AuditAction.USER_UPDATED,

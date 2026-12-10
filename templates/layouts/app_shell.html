@@ -6,10 +6,14 @@
   <aside class="fixed inset-y-0 start-0 z-40 w-64 -translate-x-full bg-primary-900 transition-transform rtl:translate-x-full lg:static lg:translate-x-0 rtl:lg:translate-x-0"
          x-bind:class="sidebarClass">
     <div class="flex h-16 items-center gap-3 border-b border-primary-800 px-5">
+      {% if organization.has_logo %}
+      <img src="{% url 'organization_logo' %}?v={{ organization.logo_updated_at|date:'U' }}" alt="" class="h-9 w-9 rounded bg-white object-contain p-0.5">
+      {% else %}
       <img src="{% static 'img/logo-masar.svg' %}" alt="" class="h-9 w-9">
-      <div>
+      {% endif %}
+      <div class="min-w-0">
         <div class="text-lg font-bold text-white">{% translate "Masar" %}</div>
-        <div class="text-xs text-primary-200">{% translate "Business continuity" %}</div>
+        <div class="truncate text-xs text-primary-200" dir="auto">{% firstof organization.display_name _("Business continuity") %}</div>
       </div>
     </div>
     <nav class="space-y-1 p-3" aria-label="{% translate 'Main navigation' %}">
@@ -21,7 +25,12 @@
       <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Risk matrix" %}</span>
       <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Results" %}</span>
       <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Reports" %}</span>
+      {% if can.manage_organization %}
+      {% url 'organization:profile' as settings_url %}
+      <a href="{{ settings_url }}" class="nav-link {% if '/settings/' in request.path %}nav-link-active{% endif %}">{% translate "Settings" %}</a>
+      {% else %}
       <span class="nav-link nav-link-disabled" aria-disabled="true">{% translate "Settings" %}</span>
+      {% endif %}
       {% if can.manage_users %}
       {% url 'accounts:user_list' as users_url %}
       <a href="{{ users_url }}" class="nav-link {% if request.path|slice:':10' == users_url|slice:':10' %}nav-link-active{% endif %}">{% translate "Users" %}</a>
@@ -35,7 +44,7 @@
     <header class="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 lg:px-8">
       <div class="flex items-center gap-3">
         <button type="button" class="btn-secondary px-2 lg:hidden" x-on:click="toggle" aria-label="{% translate 'Open menu' %}">☰</button>
-        <span class="font-semibold text-slate-700">{% firstof brand_name _("Masar") %}</span>
+        <span class="font-semibold text-slate-700" dir="auto">{% firstof brand_name _("Masar") %}</span>
       </div>
       <div class="flex items-center gap-2">
         <form action="{% url 'set_language' %}" method="post">

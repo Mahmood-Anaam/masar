@@ -42,6 +42,7 @@
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-primary { @apply btn bg-primary-700 text-white hover:bg-primary-800; }
   .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-tab-active { @apply border-primary-700 bg-primary-50 text-primary-800; }
   .btn-accent { @apply btn bg-accent text-white hover:bg-accent-dark; }
   .btn-danger { @apply btn bg-danger text-white hover:opacity-90; }
   .card { @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm; }

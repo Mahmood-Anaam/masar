@@ -8,6 +8,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from masar.core.permissions import Action, Role, require
+from masar.organization.models import OrgUnit
 
 from . import services
 from .forms import InviteUserForm, ProfileForm, UserEditForm
@@ -32,10 +33,17 @@ MANAGEMENT_MESSAGES = {
 
 @require(Action.MANAGE_USERS)
 def user_list(request):
-    users = User.objects.prefetch_related("role_assignments").order_by("-is_active", "email")
+    users = (
+        User.objects.select_related("org_unit")
+        .prefetch_related("role_assignments")
+        .order_by("-is_active", "email")
+    )
     query = request.GET.get("q", "").strip()
     role = request.GET.get("role", "")
     status = request.GET.get("status", "")
+    unit = request.GET.get("unit", "")
+    if unit.isdigit():
+        users = users.filter(org_unit_id=int(unit))
     if query:
         users = users.filter(Q(email__icontains=query) | Q(full_name__icontains=query))
     if role in Role.values:
@@ -48,7 +56,7 @@ def user_list(request):
         request,
         "accounts/users/list.html",
         {"users": users.distinct(), "query": query, "role": role, "status": status,
-         "roles": Role.choices},
+         "roles": Role.choices, "unit": unit, "units": OrgUnit.objects.order_by("code")},
     )  # fmt: skip
 
 
@@ -64,6 +72,7 @@ def user_invite(request):
                 full_name=data["full_name"],
                 roles=set(data["roles"]),
                 language=data["preferred_language"],
+                org_unit=data["org_unit"],
                 request=request,
             )
         except services.UserManagementError as exc:
@@ -81,8 +90,9 @@ def user_edit(request, pk: int):
         "full_name": user.full_name,
         "preferred_language": user.preferred_language,
         "roles": sorted(user.roles),
+        "org_unit": user.org_unit,
     }
-    form = UserEditForm(request.POST or None, initial=initial)
+    form = UserEditForm(request.POST or None, initial=initial, current_unit=user.org_unit)
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
         try:
@@ -92,6 +102,7 @@ def user_edit(request, pk: int):
                 full_name=data["full_name"],
                 roles=set(data["roles"]),
                 language=data["preferred_language"],
+                org_unit=data["org_unit"],
                 request=request,
             )
         except services.UserManagementError as exc:

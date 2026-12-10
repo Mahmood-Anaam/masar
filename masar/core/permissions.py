@@ -24,6 +24,7 @@ class Role(models.TextChoices):
 
 class Action(StrEnum):
     MANAGE_USERS = "manage_users"
+    MANAGE_ORGANIZATION = "manage_organization"
     VIEW_AUDIT_LOG = "view_audit_log"
     MANAGE_CONFIGURATION = "manage_configuration"
     VIEW_CONFIGURATION = "view_configuration"
@@ -34,6 +35,7 @@ _ALL_ROLES = frozenset(Role.values)
 
 POLICY: dict[Action, frozenset[str]] = {
     Action.MANAGE_USERS: frozenset({Role.ADMIN}),
+    Action.MANAGE_ORGANIZATION: frozenset({Role.ADMIN}),
     Action.VIEW_AUDIT_LOG: frozenset({Role.ADMIN, Role.BCM}),
     Action.MANAGE_CONFIGURATION: frozenset({Role.ADMIN}),
     Action.VIEW_CONFIGURATION: _ALL_ROLES,

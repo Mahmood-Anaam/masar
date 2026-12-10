@@ -52,3 +52,13 @@ def logged_in_client(client, make_user):
     client.force_login(user)
     client.user = user
     return client
+
+
+@pytest.fixture(autouse=True)
+def _clear_cache():
+    """The organization profile is cached per process; tests roll back the database."""
+    from django.core.cache import cache
+
+    cache.clear()
+    yield
+    cache.clear()

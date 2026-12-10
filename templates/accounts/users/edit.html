@@ -11,6 +11,7 @@
       {% csrf_token %}
       {% include "components/form_field.html" with field=form.full_name %}
       {% include "components/form_field.html" with field=form.preferred_language %}
+      {% include "components/form_field.html" with field=form.org_unit %}
       {% include "components/checkbox_group.html" with field=form.roles %}
       <div class="flex gap-2">
         <button type="submit" class="btn-primary">{% translate "Save" %}</button>

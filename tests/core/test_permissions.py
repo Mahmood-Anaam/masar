@@ -37,6 +37,7 @@ def test_role_assignment_unique():
 
 POLICY = {
     Action.MANAGE_USERS: {Role.ADMIN},
+    Action.MANAGE_ORGANIZATION: {Role.ADMIN},
     Action.VIEW_AUDIT_LOG: {Role.ADMIN, Role.BCM},
     Action.MANAGE_CONFIGURATION: {Role.ADMIN},
     Action.VIEW_CONFIGURATION: set(Role),

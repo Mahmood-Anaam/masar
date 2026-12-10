@@ -11,6 +11,8 @@ from django.shortcuts import render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
+from .permissions import Action, can
+
 logger = logging.getLogger(__name__)
 
 
@@ -57,8 +59,17 @@ def health(request):
 
 
 def home(request):
-    """Landing page. Replaced by the dashboard in milestone M5."""
-    return render(request, "core/home.html")
+    """Landing page. Replaced by the dashboard in milestone M5.
+
+    Administrators see the setup checklist until the installation is ready (ORG-03)."""
+    steps = None
+    if can(request.user, Action.MANAGE_ORGANIZATION):
+        from masar.organization.setup import setup_status
+
+        steps = setup_status()
+        if all(step.done for step in steps):
+            steps = None
+    return render(request, "core/home.html", {"setup_steps": steps})
 
 
 CRITICALITY_SAMPLES = [

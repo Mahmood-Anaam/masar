@@ -5,9 +5,31 @@
 <div class="mx-auto max-w-4xl">
   <h1 class="text-2xl">{% translate "Masar" %}</h1>
   <p class="mt-2 text-slate-600">{% translate "Decision support for business continuity and critical service recovery prioritization." %}</p>
+  {% if setup_steps %}
+  <section class="card mt-6" aria-labelledby="setup-title">
+    <h2 id="setup-title" class="text-lg">{% translate "Set up your organization" %}</h2>
+    <p class="mb-4 mt-1 text-sm text-slate-500">{% translate "Complete these steps before inviting the team to assess services." %}</p>
+    <ol class="space-y-2">
+      {% for step in setup_steps %}
+      <li class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-4 py-3">
+        <span class="flex items-center gap-3">
+          {% if step.done %}
+          <span class="badge bg-success-light text-success">✓ {% translate "Done" %}</span>
+          {% else %}
+          <span class="badge bg-slate-100 text-slate-600">{{ forloop.counter }}</span>
+          {% endif %}
+          <span class="{% if step.done %}text-slate-500{% else %}font-semibold{% endif %}">{{ step.title }}</span>
+        </span>
+        {% if not step.done and step.url %}<a href="{{ step.url }}" class="btn-secondary px-3 py-1">{% translate "Open" %}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% else %}
   <div class="mt-6">
     {% translate "The system is being set up. Features will appear here as they are delivered." as setup_message %}
     {% include "components/alert.html" with message=setup_message tone="info" %}
   </div>
+  {% endif %}
 </div>
 {% endblock %}
