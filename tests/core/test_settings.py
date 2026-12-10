@@ -63,3 +63,25 @@ def test_prod_serves_static_files_without_a_collectstatic_step(monkeypatch):
     assert prod.WHITENOISE_USE_FINDERS is True
     backend = prod.STORAGES["staticfiles"]["BACKEND"]
     assert "Manifest" not in backend
+
+
+def test_prod_always_uses_supabase_auth(monkeypatch):
+    prod = _load_prod(monkeypatch, {**PROD_ENV, "MASAR_AUTH_PROVIDER": "fake"})
+    assert prod.MASAR_AUTH_PROVIDER == "supabase"
+
+
+def test_get_auth_provider_follows_settings(settings):
+    from masar.accounts.auth_provider import (
+        FakeAuthProvider,
+        SupabaseAuthProvider,
+        get_auth_provider,
+        reset_auth_provider,
+    )
+
+    reset_auth_provider()
+    assert isinstance(get_auth_provider(), FakeAuthProvider)
+    settings.MASAR_AUTH_PROVIDER = "supabase"
+    settings.SUPABASE_URL = "https://x.supabase.co"
+    reset_auth_provider()
+    assert isinstance(get_auth_provider(), SupabaseAuthProvider)
+    reset_auth_provider()
