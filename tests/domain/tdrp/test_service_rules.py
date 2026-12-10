@@ -154,3 +154,13 @@ def test_evaluation_date_is_respected():
     assert run("S12").warnings[0] is WarningCode.REVIEW_OVERDUE
     early = evaluate_service(GC1, SERVICES["S12"], date(2025, 12, 31))
     assert WarningCode.REVIEW_OVERDUE not in early.warnings
+
+
+def test_mtpd_outside_every_bounded_class_raises():
+    """evaluate_service trusts a validated config; if called with one that breaks TDRP-V6 it
+    refuses to guess a class."""
+    classes = tuple(
+        replace(c, mtpd_upper_bound_minutes=10080) if c.code == "LOW" else c for c in GC1.classes
+    )
+    with pytest.raises(InvalidInputError, match="M1"):
+        evaluate_service(replace(GC1, classes=classes), SERVICES["S12"], TODAY)

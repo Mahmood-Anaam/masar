@@ -200,7 +200,13 @@ class EngineResult:
     fingerprint: str
 
     def service(self, code: str) -> ServiceOutcome:
-        return next(o for o in self.services if o.code == code)
+        for outcome in self.services:
+            if outcome.code == code:
+                return outcome
+        raise KeyError(code)
 
     def system(self, code: str) -> SystemOutcome:
-        return next(s for s in self.systems if s.code == code)
+        for system in self.systems:
+            if system.code == code:
+                return system
+        raise KeyError(code)
