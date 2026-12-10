@@ -5,7 +5,15 @@ Expected values live in the tests, copied from the catalogue's hand-computed tab
 
 from datetime import date
 
-from masar.domain.tdrp import CriticalityClass, Dimension, EngineConfig, Period, ServiceInput
+from masar.domain.tdrp import (
+    CriticalityClass,
+    Dimension,
+    EngineConfig,
+    LinkInput,
+    Period,
+    ServiceInput,
+    SystemInput,
+)
 
 TODAY = date(2026, 12, 10)
 
@@ -151,3 +159,20 @@ SERVICES = {
         ),
     )
 }
+
+
+# Catalogue §4. System IDs are the numeric part of the code.
+SYSTEMS = tuple(SystemInput(i, f"T0{i}") for i in range(1, 6))
+
+_LINKED = {
+    1: ("S01", "S02", "S03", "S05", "S06", "S07", "S08", "S12", "S13"),
+    2: ("S02", "S07"),
+    3: ("S03", "S06"),
+    4: ("S09", "S10"),
+    5: (),
+}
+LINKS = tuple(
+    LinkInput(SERVICES[code].service_id, system_id)
+    for system_id, codes in _LINKED.items()
+    for code in codes
+)
