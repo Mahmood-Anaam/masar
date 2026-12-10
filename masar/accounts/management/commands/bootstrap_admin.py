@@ -1,8 +1,9 @@
-"""Invite the first administrator of a new Masar installation.
+"""Invite the first administrators of a new Masar installation.
 
-Idempotent and safe to run on every start (it is part of the Wasmer start command): it does
-nothing when an active administrator exists or ``MASAR_BOOTSTRAP_ADMIN_EMAIL`` is empty, and it
-never stops the web server from starting.
+``MASAR_BOOTSTRAP_ADMIN_EMAIL`` holds one e-mail or a comma-separated list. The command is
+idempotent and safe to run on every start (it is part of the Wasmer start command): it does
+nothing when an active administrator exists or the variable is empty, each address is handled
+independently, and it never stops the web server from starting.
 """
 
 import os
@@ -18,13 +19,23 @@ from masar.audit.services import record
 from masar.core.permissions import Role
 
 
+def bootstrap_emails() -> list[str]:
+    raw = os.environ.get("MASAR_BOOTSTRAP_ADMIN_EMAIL", "")
+    emails: list[str] = []
+    for part in raw.split(","):
+        email = part.strip().lower()
+        if email and email not in emails:
+            emails.append(email)
+    return emails
+
+
 class Command(BaseCommand):
-    help = "Invite the first administrator from MASAR_BOOTSTRAP_ADMIN_EMAIL (idempotent)."
+    help = "Invite the first administrators from MASAR_BOOTSTRAP_ADMIN_EMAIL (idempotent)."
 
     def handle(self, *args, **options):
-        email = os.environ.get("MASAR_BOOTSTRAP_ADMIN_EMAIL", "").strip().lower()
+        emails = bootstrap_emails()
         name = os.environ.get("MASAR_BOOTSTRAP_ADMIN_NAME", "").strip()
-        if not email:
+        if not emails:
             self.stdout.write("bootstrap_admin: skipped (MASAR_BOOTSTRAP_ADMIN_EMAIL not set).")
             return
         if not settings.MASAR_SITE_URL:
@@ -33,9 +44,13 @@ class Command(BaseCommand):
         if User.objects.filter(is_active=True, role_assignments__role=Role.ADMIN).exists():
             self.stdout.write("bootstrap_admin: skipped (an active administrator exists).")
             return
+        for email in emails:
+            self._invite(email, name if len(emails) == 1 else "")
+
+    def _invite(self, email: str, name: str) -> None:
         if User.objects.filter(email__iexact=email).exists():
             self.stdout.write(
-                f"bootstrap_admin: skipped ({email} already exists; grant the role manually)."
+                f"bootstrap_admin: skipped {email} (already exists; grant the role manually)."
             )
             return
         try:
@@ -45,7 +60,7 @@ class Command(BaseCommand):
             return
         except AuthError:
             self.stdout.write(
-                "bootstrap_admin: identity service unavailable; will retry next start."
+                f"bootstrap_admin: identity service unavailable for {email}; will retry next start."
             )
             return
         user = User.objects.create_user(email=email, full_name=name, supabase_uid=uid)

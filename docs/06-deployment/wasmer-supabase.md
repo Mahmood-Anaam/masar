@@ -104,7 +104,7 @@ Add as plain environment variables:
 | `MASAR_BRAND_NAME` | organization display name (optional) |
 | `MASAR_VERSION` | release tag or commit, shown in the footer and `/health/` (optional) |
 | `MASAR_SITE_URL` | `https://masar.wasmer.app` — **required from M2**; used in invitation and password-reset links; must equal the Supabase Site URL |
-| `MASAR_BOOTSTRAP_ADMIN_EMAIL` | e-mail of the first administrator (from M2). The start command invites this address once, when no active administrator exists. |
+| `MASAR_BOOTSTRAP_ADMIN_EMAIL` | e-mail of the first administrator, or several separated by commas (from M2). The start command invites these addresses once, when no active administrator exists. |
 | `MASAR_BOOTSTRAP_ADMIN_NAME` | display name of the first administrator (optional) |
 
 Production settings refuse to start without `DJANGO_SECRET_KEY` and `ALLOWED_HOSTS`.
@@ -128,8 +128,8 @@ password encoding) and the Wasmer logs. If it reports `"supabase_auth":"error"`,
 
 ## 7. First administrator
 
-`python manage.py bootstrap_admin` (part of the start command) invites
-`MASAR_BOOTSTRAP_ADMIN_EMAIL` as administrator when no active administrator exists. It is
+`python manage.py bootstrap_admin` (part of the start command) invites every address in
+`MASAR_BOOTSTRAP_ADMIN_EMAIL` (comma-separated) as administrator when no active administrator exists. It is
 idempotent, never blocks start-up, and logs what it did (`bootstrap_admin: …`). The invited
 person opens the e-mail link, sets a password and can then invite everyone else from
 **Users → Invite user**. The variable can be removed after the first sign-in.

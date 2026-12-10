@@ -79,3 +79,21 @@ def test_bootstrap_requires_site_url(settings, fake_auth, monkeypatch):
     monkeypatch.setenv("MASAR_BOOTSTRAP_ADMIN_EMAIL", "owner@example.com")
     assert "masar_site_url" in run().lower()
     assert not User.objects.exists()
+
+
+def test_bootstrap_invites_several_admins(fake_auth, monkeypatch):
+    monkeypatch.setenv(
+        "MASAR_BOOTSTRAP_ADMIN_EMAIL", " First@Example.com , second@example.com,first@example.com"
+    )
+    output = run()
+    admins = User.objects.filter(role_assignments__role="ADMIN").order_by("email")
+    assert [u.email for u in admins] == ["first@example.com", "second@example.com"]
+    assert len(fake_auth.sent_emails) == 2
+    assert "first@example.com" in output and "second@example.com" in output
+
+
+def test_bootstrap_one_failure_does_not_stop_the_others(fake_auth, monkeypatch):
+    fake_auth.add_user("taken@example.com", "Some-password-1")  # already in Supabase
+    monkeypatch.setenv("MASAR_BOOTSTRAP_ADMIN_EMAIL", "taken@example.com,ok@example.com")
+    run()
+    assert list(User.objects.values_list("email", flat=True)) == ["ok@example.com"]
