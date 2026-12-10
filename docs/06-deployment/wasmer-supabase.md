@@ -69,7 +69,7 @@ If the database password contains special characters (`@ : / ? # %`), URL-encode
 
    | Setting | Value |
    |---|---|
-   | Start Command | **on** — `python manage.py bootstrap_admin && python -m uvicorn config.asgi:application --host 0.0.0.0 --port 8000` (from M2; before M2 only the uvicorn part) |
+   | Start Command | **on** — `python -m masar.serve` (from v0.2.1: invites the bootstrap administrators, then starts uvicorn on `config.asgi:application`, port 8000; before that, `python -m uvicorn config.asgi:application --host 0.0.0.0 --port 8000`). The start command runs **without a shell**, so `cmd1 && cmd2` must not be used. |
    | Build Command | **off** (Wasmer's default) |
    | Install Command | **off** (Wasmer's default) |
 
@@ -128,7 +128,7 @@ password encoding) and the Wasmer logs. If it reports `"supabase_auth":"error"`,
 
 ## 7. First administrator
 
-`python manage.py bootstrap_admin` (part of the start command) invites every address in
+`python manage.py bootstrap_admin` (run by `python -m masar.serve` on every start) invites every address in
 `MASAR_BOOTSTRAP_ADMIN_EMAIL` (comma-separated) as administrator when no active administrator exists. It is
 idempotent, never blocks start-up, and logs what it did (`bootstrap_admin: …`). The invited
 person opens the e-mail link, sets a password and can then invite everyone else from
@@ -146,6 +146,7 @@ policy, and configure SMTP before go-live.
 |---|---|---|---|
 | 2026-12-09 | Supabase advisors baseline (`get_issues`, all types) | Pass | No issues before any table existed. |
 | 2026-12-09 | Production settings served locally through `config.wsgi:app` | Pass | `/health/` ok, `/ar/` 200, static CSS/fonts/admin assets 200 without `collectstatic`, HTTP → HTTPS redirect, branded 404. |
+| 2026-12-10 | Bootstrap on start | Change | Replaced the planned `bootstrap_admin && uvicorn …` start command (no shell on WASIX) with the single-process entry point `python -m masar.serve`. |
 | 2026-12-10 | First deployment attempt (custom install/build commands) | Fail | `uv sync` install ran before `pyproject.toml` was copied; fixed by using Wasmer's default install/build and an explicit start command (§4). |
 | 2026-12-10 | First Wasmer deployment of `main` (v0.1.0) to `https://masar.wasmer.app` | Pass | Build + deploy succeeded. |
 | 2026-12-10 | `/health/` | Pass | `{"status":"ok","database":"ok","supabase_auth":"ok"}` |
