@@ -5,7 +5,7 @@ Expected values live in the tests, copied from the catalogue's hand-computed tab
 
 from datetime import date
 
-from masar.domain.tdrp import CriticalityClass, Dimension, EngineConfig, Period
+from masar.domain.tdrp import CriticalityClass, Dimension, EngineConfig, Period, ServiceInput
 
 TODAY = date(2026, 12, 10)
 
@@ -47,3 +47,107 @@ def grid(**levels_by_dimension: tuple[int, ...]) -> dict[tuple[str, str], int]:
         for period, level in zip(PERIOD_CODES, levels, strict=True):
             cells[(period, dimension)] = level
     return cells
+
+
+ONES = (1, 1, 1, 1, 1)
+
+# Catalogue §2. Service IDs are the numeric part of the code.
+_S09_CELLS = grid(SVC=(1, 2, 2, 3, 3), FIN=(1, 1, 2, 2, 2), LEG=ONES, REP=(1, 1, 2, 2, 2), HS=ONES)
+del _S09_CELLS[("M1", "REP")]
+
+SERVICES = {
+    s.code: s
+    for s in (
+        ServiceInput(
+            1,
+            "S01",
+            grid(
+                SVC=(3, 4, 5, 5, 5),
+                FIN=(2, 3, 4, 4, 5),
+                LEG=(3, 3, 4, 4, 4),
+                REP=(2, 3, 4, 5, 5),
+                HS=ONES,
+            ),
+        ),
+        ServiceInput(
+            2,
+            "S02",
+            grid(
+                SVC=(2, 3, 4, 4, 5),
+                FIN=(3, 5, 5, 5, 5),
+                LEG=(1, 2, 2, 2, 2),
+                REP=(2, 3, 3, 4, 4),
+                HS=ONES,
+            ),
+        ),
+        ServiceInput(
+            3,
+            "S03",
+            grid(
+                SVC=(1, 2, 3, 4, 4),
+                FIN=(1, 1, 2, 2, 3),
+                LEG=(1, 1, 2, 2, 2),
+                REP=(1, 1, 2, 3, 3),
+                HS=ONES,
+            ),
+        ),
+        ServiceInput(
+            4, "S04", grid(SVC=(1, 1, 2, 2, 2), FIN=ONES, LEG=ONES, REP=(1, 1, 2, 2, 2), HS=ONES)
+        ),
+        ServiceInput(
+            5,
+            "S05",
+            grid(
+                SVC=(2, 4, 4, 5, 5),
+                FIN=(1, 2, 2, 3, 3),
+                LEG=(1, 1, 2, 2, 2),
+                REP=(2, 3, 3, 3, 4),
+                HS=ONES,
+            ),
+        ),
+        ServiceInput(
+            6,
+            "S06",
+            grid(
+                SVC=(2, 3, 4, 4, 4),
+                FIN=(1, 2, 3, 3, 3),
+                LEG=(1, 2, 2, 3, 3),
+                REP=(1, 2, 2, 2, 3),
+                HS=ONES,
+            ),
+            override_rto_minutes=1440,
+        ),
+        ServiceInput(
+            7,
+            "S07",
+            grid(
+                SVC=(1, 2, 2, 3, 3),
+                FIN=(3, 4, 4, 5, 5),
+                LEG=(1, 1, 1, 2, 2),
+                REP=(1, 1, 2, 2, 2),
+                HS=ONES,
+            ),
+            override_rto_minutes=2000,
+        ),
+        ServiceInput(
+            8,
+            "S08",
+            grid(SVC=(2, 3, 3, 3, 3), FIN=ONES, LEG=ONES, REP=(2, 2, 2, 2, 2), HS=(4, 3, 3, 3, 3)),
+        ),
+        ServiceInput(9, "S09", _S09_CELLS),
+        ServiceInput(10, "S10", None),
+        ServiceInput(
+            12,
+            "S12",
+            grid(SVC=(1, 2, 3, 3, 4), FIN=(1, 1, 1, 1, 2), LEG=ONES, REP=(1, 1, 1, 2, 2), HS=ONES),
+            has_owner=False,
+            review_due=date(2026, 1, 1),
+        ),
+        ServiceInput(
+            13,
+            "S13",
+            grid(SVC=(1, 1, 1, 2, 2), FIN=ONES, LEG=(1, 1, 1, 1, 2), REP=ONES, HS=ONES),
+            override_rto_minutes=10080,
+        ),
+    )
+}
