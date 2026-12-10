@@ -1,0 +1,25 @@
+{% extends "layouts/app_shell.html" %}
+{% load i18n %}
+{% block title %}{% if unit %}{% translate "Edit unit" %}{% else %}{% translate "Add unit" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-2xl">
+  <h1 class="mb-4 text-2xl">{% if unit %}{% translate "Edit unit" %}{% else %}{% translate "Add unit" %}{% endif %}</h1>
+  <section class="card">
+    {% include "components/form_errors.html" %}
+    <form method="post" class="space-y-4" novalidate>
+      {% csrf_token %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/form_field.html" with field=form.name_ar %}
+        {% include "components/form_field.html" with field=form.name_en %}
+        {% include "components/form_field.html" with field=form.code %}
+        {% include "components/form_field.html" with field=form.parent %}
+      </div>
+      <label class="flex items-center gap-2 text-sm">{{ form.is_active }} {{ form.is_active.label }}</label>
+      <div class="flex gap-2">
+        <button type="submit" class="btn-primary">{% translate "Save" %}</button>
+        <a href="{% url 'organization:unit_list' %}" class="btn-secondary">{% translate "Cancel" %}</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

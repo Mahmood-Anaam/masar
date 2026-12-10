@@ -1,0 +1,9 @@
+{% load i18n %}
+{% comment %}Secondary navigation shared by the settings pages.{% endcomment %}
+<nav class="mb-4 flex flex-wrap gap-2" aria-label="{% translate 'Settings sections' %}">
+  {% url 'organization:profile' as profile_url %}
+  {% url 'organization:unit_list' as units_url %}
+  <a href="{{ profile_url }}" class="btn-secondary {% if request.path == profile_url %}btn-tab-active{% endif %}">{% translate "Organization profile" %}</a>
+  <a href="{{ units_url }}" class="btn-secondary {% if request.path|slice:':16' == units_url|slice:':16' %}btn-tab-active{% endif %}">{% translate "Organizational units" %}</a>
+  {% block extra_tabs %}{% endblock %}
+</nav>

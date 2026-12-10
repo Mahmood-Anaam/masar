@@ -1,0 +1,33 @@
+{% extends "layouts/app_shell.html" %}
+{% load i18n %}
+{% block title %}{% translate "Organization profile" %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <h1 class="mb-4 text-2xl">{% translate "Settings" %}</h1>
+  {% include "organization/_settings_nav.html" %}
+  <section class="card">
+    <h2 class="mb-1 text-lg">{% translate "Organization profile" %}</h2>
+    <p class="mb-4 text-sm text-slate-500">{% translate "These details appear in the header and in exported reports." %}</p>
+    {% include "components/form_errors.html" %}
+    <form method="post" enctype="multipart/form-data" class="space-y-4" novalidate>
+      {% csrf_token %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/form_field.html" with field=form.name_ar %}
+        {% include "components/form_field.html" with field=form.name_en %}
+        {% include "components/form_field.html" with field=form.default_language %}
+        {% include "components/form_field.html" with field=form.time_zone %}
+      </div>
+      <div class="flex flex-wrap items-end gap-4">
+        {% if profile.has_logo %}
+        <img src="{% url 'organization_logo' %}?v={{ profile.logo_updated_at|date:'U' }}" alt="{% translate 'Current logo' %}" class="h-16 w-16 rounded-lg border border-slate-200 bg-white object-contain p-1">
+        {% endif %}
+        <div class="min-w-64 flex-1">{% include "components/form_field.html" with field=form.logo %}</div>
+      </div>
+      {% if profile.has_logo %}
+      <label class="flex items-center gap-2 text-sm">{{ form.remove_logo }} {{ form.remove_logo.label }}</label>
+      {% endif %}
+      <button type="submit" class="btn-primary">{% translate "Save" %}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

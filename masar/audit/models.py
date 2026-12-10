@@ -20,6 +20,10 @@ class AuditAction(models.TextChoices):
     USER_UPDATED = "USER_UPDATED", _("User updated")
     USER_DEACTIVATED = "USER_DEACTIVATED", _("User deactivated")
     USER_REACTIVATED = "USER_REACTIVATED", _("User reactivated")
+    ORG_PROFILE_UPDATED = "ORG_PROFILE_UPDATED", _("Organization profile updated")
+    ORG_UNIT_CREATED = "ORG_UNIT_CREATED", _("Organizational unit created")
+    ORG_UNIT_UPDATED = "ORG_UNIT_UPDATED", _("Organizational unit updated")
+    ORG_UNIT_DELETED = "ORG_UNIT_DELETED", _("Organizational unit deleted")
 
 
 class AuditEventQuerySet(models.QuerySet):

@@ -1,7 +1,9 @@
 from django import forms
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from masar.core.permissions import Role
+from masar.organization.models import OrgUnit
 
 from .models import User
 
@@ -108,16 +110,35 @@ class UserRolesMixin(forms.Form):
     )
 
 
-class InviteUserForm(UserRolesMixin, _UserDetailsForm):
+class UserUnitMixin(forms.Form):
+    """Organizational unit (USR-01): active units, plus the user's current one if inactive."""
+
+    org_unit = forms.ModelChoiceField(
+        label=_("Organizational unit"),
+        queryset=OrgUnit.objects.none(),
+        required=False,
+        empty_label=_("— None —"),
+        widget=forms.Select(attrs={"class": "field-input"}),
+    )
+
+    def __init__(self, *args, current_unit=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        units = Q(is_active=True)
+        if current_unit is not None:
+            units |= Q(pk=current_unit.pk)
+        self.fields["org_unit"].queryset = OrgUnit.objects.filter(units).order_by("code")
+
+
+class InviteUserForm(UserUnitMixin, UserRolesMixin, _UserDetailsForm):
     email = forms.EmailField(
         label=_("E-mail"),
         widget=forms.EmailInput(attrs={"class": "field-input", "dir": "ltr"}),
     )
-    field_order = ["email", "full_name", "preferred_language", "roles"]
+    field_order = ["email", "full_name", "preferred_language", "org_unit", "roles"]
 
 
-class UserEditForm(UserRolesMixin, _UserDetailsForm):
-    field_order = ["full_name", "preferred_language", "roles"]
+class UserEditForm(UserUnitMixin, UserRolesMixin, _UserDetailsForm):
+    field_order = ["full_name", "preferred_language", "org_unit", "roles"]
 
 
 class ProfileForm(_UserDetailsForm):

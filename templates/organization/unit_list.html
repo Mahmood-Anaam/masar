@@ -1,0 +1,47 @@
+{% extends "layouts/app_shell.html" %}
+{% load i18n masar_tags %}
+{% block title %}{% translate "Organizational units" %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-5xl">
+  <h1 class="mb-4 text-2xl">{% translate "Settings" %}</h1>
+  {% include "organization/_settings_nav.html" %}
+  <div class="mb-3 flex items-center justify-between gap-3">
+    <h2 class="text-lg">{% translate "Organizational units" %}</h2>
+    <a href="{% url 'organization:unit_create' %}" class="btn-primary">{% translate "Add unit" %}</a>
+  </div>
+  <div class="card overflow-x-auto p-0">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+        <tr>
+          <th scope="col" class="px-4 py-3 text-start">{% translate "Unit" %}</th>
+          <th scope="col" class="px-4 py-3 text-start">{% translate "Code" %}</th>
+          <th scope="col" class="px-4 py-3 text-start">{% translate "Users" %}</th>
+          <th scope="col" class="px-4 py-3 text-start">{% translate "Status" %}</th>
+          <th scope="col" class="px-4 py-3"><span class="sr-only">{% translate "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for unit, depth in rows %}
+        <tr>
+          <td class="px-4 py-3"><span class="{{ depth|indent_class }}">{% if depth %}<span aria-hidden="true" class="text-slate-400">└ </span>{% endif %}<span dir="auto">{% label unit "name" %}</span></span></td>
+          <td class="px-4 py-3 font-mono text-xs" dir="ltr">{{ unit.code }}</td>
+          <td class="px-4 py-3 tabular-nums">{{ unit.member_count }}</td>
+          <td class="px-4 py-3">
+            {% if unit.is_active %}{% translate "Active" as s %}{% include "components/badge.html" with label=s tone="success" %}
+            {% else %}{% translate "Inactive" as s %}{% include "components/badge.html" with label=s tone="neutral" %}{% endif %}
+          </td>
+          <td class="px-4 py-3">
+            <div class="flex justify-end gap-2">
+              <a href="{% url 'organization:unit_edit' unit.pk %}" class="btn-secondary px-3 py-1">{% translate "Edit" %}</a>
+              <form method="post" action="{% url 'organization:unit_delete' unit.pk %}">{% csrf_token %}<button class="btn-danger px-3 py-1">{% translate "Delete" %}</button></form>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">{% translate "No units yet. Add the top-level units first, then their sub-units." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,5 +1,5 @@
 {% extends "layouts/app_shell.html" %}
-{% load i18n %}
+{% load i18n masar_tags %}
 {% block title %}{% translate "Users" %}{% endblock %}
 {% block content %}
 <div class="mx-auto max-w-6xl space-y-4">
@@ -7,7 +7,7 @@
     <h1 class="text-2xl">{% translate "Users" %}</h1>
     <a href="{% url 'accounts:user_invite' %}" class="btn-primary">{% translate "Invite user" %}</a>
   </div>
-  <form method="get" class="card grid gap-3 sm:grid-cols-4">
+  <form method="get" class="card grid gap-3 sm:grid-cols-5">
     <input type="search" name="q" value="{{ query }}" dir="auto" class="field-input sm:col-span-2" placeholder="{% translate 'Search by name or e-mail' %}" aria-label="{% translate 'Search by name or e-mail' %}">
     <select name="role" class="field-input" aria-label="{% translate 'Role' %}">
       <option value="">{% translate "All roles" %}</option>
@@ -18,7 +18,11 @@
       <option value="active" {% if status == "active" %}selected{% endif %}>{% translate "Active" %}</option>
       <option value="inactive" {% if status == "inactive" %}selected{% endif %}>{% translate "Inactive" %}</option>
     </select>
-    <button type="submit" class="btn-secondary sm:col-span-4 sm:justify-self-start">{% translate "Filter" %}</button>
+    <select name="unit" class="field-input" aria-label="{% translate 'Organizational unit' %}">
+      <option value="">{% translate "All units" %}</option>
+      {% for u in units %}<option value="{{ u.pk }}" {% if u.pk|stringformat:"s" == unit %}selected{% endif %}>{% label u "name" %}</option>{% endfor %}
+    </select>
+    <button type="submit" class="btn-secondary sm:col-span-5 sm:justify-self-start">{% translate "Filter" %}</button>
   </form>
   <div class="card overflow-x-auto p-0">
     <table class="min-w-full divide-y divide-slate-200 text-sm">
@@ -26,6 +30,7 @@
         <tr>
           <th scope="col" class="px-4 py-3 text-start">{% translate "Name" %}</th>
           <th scope="col" class="px-4 py-3 text-start">{% translate "E-mail" %}</th>
+          <th scope="col" class="px-4 py-3 text-start">{% translate "Unit" %}</th>
           <th scope="col" class="px-4 py-3 text-start">{% translate "Roles" %}</th>
           <th scope="col" class="px-4 py-3 text-start">{% translate "Status" %}</th>
           <th scope="col" class="px-4 py-3 text-start"><span class="sr-only">{% translate "Actions" %}</span></th>
@@ -36,6 +41,7 @@
         <tr>
           <td class="px-4 py-3">{% include "components/user_text.html" with text=u.full_name|default:"—" %}</td>
           <td class="px-4 py-3" dir="ltr">{{ u.email }}</td>
+          <td class="px-4 py-3" dir="auto">{% if u.org_unit %}{% label u.org_unit "name" %}{% else %}—{% endif %}</td>
           <td class="px-4 py-3"><div class="flex flex-wrap gap-1">{% for ra in u.role_assignments.all %}{% include "components/badge.html" with label=ra.get_role_display tone="primary" %}{% endfor %}</div></td>
           <td class="px-4 py-3">
             {% if not u.is_active %}{% translate "Inactive" as s %}{% include "components/badge.html" with label=s tone="neutral" %}
@@ -57,7 +63,7 @@
           </td>
         </tr>
         {% empty %}
-        <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">{% translate "No users match the filters." %}</td></tr>
+        <tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">{% translate "No users match the filters." %}</td></tr>
         {% endfor %}
       </tbody>
     </table>
