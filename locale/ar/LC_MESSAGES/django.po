@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 03:26+0300\n"
+"POT-Creation-Date: 2026-12-10 03:29+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,14 +22,46 @@ msgstr ""
 msgid "Accounts"
 msgstr "الحسابات"
 
-#: masar/accounts/forms.py:7
-#| msgid "e-mail"
+#: masar/accounts/forms.py:7 masar/accounts/forms.py:37
 msgid "E-mail"
 msgstr "البريد الإلكتروني"
 
 #: masar/accounts/forms.py:18
 msgid "Password"
 msgstr "كلمة المرور"
+
+#: masar/accounts/forms.py:48
+#| msgid "Password"
+msgid "New password"
+msgstr "كلمة المرور الجديدة"
+
+#: masar/accounts/forms.py:51
+msgid "At least 12 characters, including at least one letter and one digit."
+msgstr "12 حرفًا على الأقل، تتضمن حرفًا واحدًا ورقمًا واحدًا على الأقل."
+
+#: masar/accounts/forms.py:54
+msgid "Confirm new password"
+msgstr "تأكيد كلمة المرور الجديدة"
+
+#: masar/accounts/forms.py:61
+msgid "The password must be at least 12 characters long."
+msgstr "يجب ألا تقل كلمة المرور عن 12 حرفًا."
+
+#: masar/accounts/forms.py:63
+msgid "The password must contain at least one letter."
+msgstr "يجب أن تحتوي كلمة المرور على حرف واحد على الأقل."
+
+#: masar/accounts/forms.py:65
+msgid "The password must contain at least one digit."
+msgstr "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل."
+
+#: masar/accounts/forms.py:73
+msgid "The two passwords do not match."
+msgstr "كلمتا المرور غير متطابقتين."
+
+#: masar/accounts/forms.py:79
+msgid "Current password"
+msgstr "كلمة المرور الحالية"
 
 #: masar/accounts/models.py:42
 msgid "e-mail"
@@ -87,11 +119,11 @@ msgstr "محاولة تسجيل دخول"
 msgid "login attempts"
 msgstr "محاولات تسجيل الدخول"
 
-#: masar/accounts/views.py:17
+#: masar/accounts/views.py:19
 msgid "The e-mail or password is incorrect."
 msgstr "البريد الإلكتروني أو كلمة المرور غير صحيحة."
 
-#: masar/accounts/views.py:19
+#: masar/accounts/views.py:21
 msgid ""
 "Sign-in is temporarily blocked after too many failed attempts. Try again in "
 "15 minutes."
@@ -99,10 +131,25 @@ msgstr ""
 "تم إيقاف تسجيل الدخول مؤقتًا بسبب كثرة المحاولات غير الناجحة. حاول مرة أخرى "
 "بعد 15 دقيقة."
 
-#: masar/accounts/views.py:22
+#: masar/accounts/views.py:24 masar/accounts/views.py:76
+#: templates/accounts/confirm_error.html:7
 msgid ""
 "The sign-in service is temporarily unavailable. Please try again shortly."
 msgstr "خدمة تسجيل الدخول غير متاحة مؤقتًا. يرجى المحاولة بعد قليل."
+
+#: masar/accounts/views.py:78
+msgid "The password does not meet the security policy. Choose a stronger one."
+msgstr "كلمة المرور لا تستوفي سياسة الأمان. اختر كلمة مرور أقوى."
+
+#: masar/accounts/views.py:79
+#| msgid "The e-mail or password is incorrect."
+msgid "The current password is incorrect."
+msgstr "كلمة المرور الحالية غير صحيحة."
+
+#: masar/accounts/views.py:159
+#| msgid "Password changed"
+msgid "Your password has been changed."
+msgstr "تم تغيير كلمة المرور."
 
 #: masar/audit/apps.py:8
 msgid "Audit log"
@@ -153,12 +200,10 @@ msgid "actor"
 msgstr "المنفّذ"
 
 #: masar/audit/models.py:42
-#| msgid "e-mail"
 msgid "actor e-mail"
 msgstr "بريد المنفّذ"
 
 #: masar/audit/models.py:43
-#| msgid "active"
 msgid "action"
 msgstr "الإجراء"
 
@@ -207,12 +252,10 @@ msgid "Continuity manager"
 msgstr "مدير الاستمرارية"
 
 #: masar/core/permissions.py:20
-#| msgid "Service name"
 msgid "Service owner"
 msgstr "مالك الخدمة"
 
 #: masar/core/permissions.py:21
-#| msgid "Technical systems"
 msgid "Technical team"
 msgstr "الفريق التقني"
 
@@ -264,6 +307,60 @@ msgstr "حدث خطأ ما"
 msgid "An unexpected error occurred. Please try again later."
 msgstr "حدث خطأ غير متوقع. يرجى المحاولة لاحقًا."
 
+#: templates/accounts/change_password.html:3
+#: templates/accounts/change_password.html:6
+#: templates/accounts/change_password.html:14
+#: templates/layouts/app_shell.html:49
+#| msgid "Password"
+msgid "Change password"
+msgstr "تغيير كلمة المرور"
+
+#: templates/accounts/confirm_error.html:3
+#: templates/accounts/confirm_error.html:9
+msgid "Link not valid"
+msgstr "الرابط غير صالح"
+
+#: templates/accounts/confirm_error.html:6
+msgid "Service temporarily unavailable"
+msgstr "الخدمة غير متاحة مؤقتًا"
+
+#: templates/accounts/confirm_error.html:10
+msgid ""
+"This link is invalid, has already been used or has expired. Request a new "
+"one to continue."
+msgstr ""
+"هذا الرابط غير صالح أو سبق استخدامه أو انتهت صلاحيته. اطلب رابطًا جديدًا "
+"للمتابعة."
+
+#: templates/accounts/confirm_error.html:12
+msgid "Request a new link"
+msgstr "طلب رابط جديد"
+
+#: templates/accounts/forgot_password.html:3
+#: templates/accounts/forgot_password.html:5 templates/accounts/login.html:15
+msgid "Forgot your password?"
+msgstr "نسيت كلمة المرور؟"
+
+#: templates/accounts/forgot_password.html:7
+msgid ""
+"If the e-mail is registered, you will receive a link to reset your password "
+"within a few minutes."
+msgstr ""
+"إذا كان البريد مسجلًا لدينا، فستصلك رسالة تحتوي رابطًا لإعادة تعيين كلمة "
+"المرور خلال دقائق."
+
+#: templates/accounts/forgot_password.html:10
+msgid "Enter your e-mail and we will send you a link to set a new password."
+msgstr "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة."
+
+#: templates/accounts/forgot_password.html:15
+msgid "Send reset link"
+msgstr "إرسال رابط إعادة التعيين"
+
+#: templates/accounts/forgot_password.html:18
+msgid "Back to sign in"
+msgstr "العودة إلى تسجيل الدخول"
+
 #: templates/accounts/login.html:3 templates/accounts/login.html:5
 #: templates/accounts/login.html:13
 msgid "Sign in"
@@ -273,9 +370,15 @@ msgstr "تسجيل الدخول"
 msgid "Accounts are created by your administrator."
 msgstr "يتم إنشاء الحسابات من قبل مسؤول النظام."
 
-#: templates/accounts/login.html:15
-msgid "Forgot your password?"
-msgstr "نسيت كلمة المرور؟"
+#: templates/accounts/set_password.html:3
+#: templates/accounts/set_password.html:5
+#| msgid "Forgot your password?"
+msgid "Set your password"
+msgstr "تعيين كلمة المرور"
+
+#: templates/accounts/set_password.html:12
+msgid "Save password and sign in"
+msgstr "حفظ كلمة المرور وتسجيل الدخول"
 
 #: templates/base.html:17
 msgid "Skip to main content"
@@ -448,11 +551,11 @@ msgstr "الإعدادات"
 msgid "Open menu"
 msgstr "فتح القائمة"
 
-#: templates/layouts/app_shell.html:51
+#: templates/layouts/app_shell.html:52
 msgid "Sign out"
 msgstr "تسجيل الخروج"
 
-#: templates/layouts/app_shell.html:64
+#: templates/layouts/app_shell.html:68
 msgid ""
 "Recovery priorities are relative decision support, not an executable "
 "recovery schedule."
@@ -461,6 +564,5 @@ msgstr ""
 "لعمليات الاستعادة."
 
 #: templates/layouts/auth.html:9
-#| msgid "Business continuity"
 msgid "Business continuity decision support"
 msgstr "دعم القرار لاستمرارية الأعمال"

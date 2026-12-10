@@ -2,18 +2,28 @@
 
 from __future__ import annotations
 
+import hashlib
+import uuid
+from datetime import datetime, timedelta
+
+from django.conf import settings
 from django.contrib.auth import login, logout
 from django.db import transaction
+from django.urls import reverse
+from django.utils import timezone
 
 from masar.audit.models import AuditAction
 from masar.audit.services import client_ip, record
 
 from . import throttle
 from .auth_provider import (
+    EMAIL_TOKEN_TYPES,
     AuthError,
     InvalidCredentials,
+    InvalidToken,
     ProviderUnavailable,
     RateLimited,
+    WeakPassword,
     get_auth_provider,
 )
 from .models import User
@@ -85,3 +95,132 @@ def sign_out(request) -> None:
     if user is not None:
         record(AuditAction.LOGOUT, actor=user, request=request)
     logout(request)
+
+
+# --- Password flows ----------------------------------------------------------------------------
+
+PENDING_KEY = "masar_pending_password"
+PENDING_LIFETIME = timedelta(minutes=15)
+
+
+class PasswordFlowError(Exception):
+    """``code``: invalid_link, expired, unavailable, weak, wrong_current."""
+
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(code)
+
+
+def confirm_url(request=None) -> str:
+    """Absolute URL of the e-mail confirmation endpoint (matches the Supabase templates)."""
+    base = settings.MASAR_SITE_URL.rstrip("/")
+    path = reverse("auth_confirm")
+    if base:
+        return base + path
+    return request.build_absolute_uri(path)
+
+
+def request_password_reset(request, email: str) -> None:
+    """Send a reset e-mail only to an active Masar user; the caller always shows the same
+    message (no account enumeration)."""
+    email = email.strip().lower()
+    record(
+        AuditAction.PASSWORD_RESET_REQUESTED,
+        changes={"email_sha256": hashlib.sha256(email.encode()).hexdigest()},
+        request=request,
+    )
+    if not User.objects.filter(email__iexact=email, is_active=True).exists():
+        return
+    try:
+        get_auth_provider().send_password_reset(email, confirm_url(request))
+    except AuthError:
+        raise PasswordFlowError("unavailable") from None
+
+
+def confirm_email_token(request, token_hash: str, token_type: str) -> User:
+    if not token_hash or token_type not in EMAIL_TOKEN_TYPES:
+        raise PasswordFlowError("invalid_link")
+    try:
+        session = get_auth_provider().verify_email_token(token_hash, token_type)
+    except InvalidToken:
+        raise PasswordFlowError("invalid_link") from None
+    except AuthError:
+        raise PasswordFlowError("unavailable") from None
+    user = (
+        User.objects.filter(supabase_uid=session.user_id).first()
+        or User.objects.filter(email__iexact=session.email, supabase_uid__isnull=True).first()
+    )
+    if user is None or not user.is_active:
+        get_auth_provider().sign_out(session.access_token)
+        raise PasswordFlowError("invalid_link")
+    request.session[PENDING_KEY] = {
+        "user_id": user.pk,
+        "uid": str(session.user_id),
+        "access_token": session.access_token,
+        "purpose": token_type,
+        "expires": (timezone.now() + PENDING_LIFETIME).isoformat(),
+    }
+    return user
+
+
+def pending_password_user(request) -> User | None:
+    """The user allowed to set a password now, or None (missing or expired state)."""
+    pending = request.session.get(PENDING_KEY)
+    if not pending:
+        return None
+    if datetime.fromisoformat(pending["expires"]) <= timezone.now():
+        request.session.pop(PENDING_KEY, None)
+        return None
+    return User.objects.filter(pk=pending["user_id"], is_active=True).first()
+
+
+def set_password(request, new_password: str) -> User:
+    user = pending_password_user(request)
+    if user is None:
+        raise PasswordFlowError("expired")
+    pending = request.session[PENDING_KEY]
+    provider = get_auth_provider()
+    try:
+        provider.update_password(pending["access_token"], new_password)
+    except WeakPassword:
+        raise PasswordFlowError("weak") from None
+    except InvalidToken:
+        request.session.pop(PENDING_KEY, None)
+        raise PasswordFlowError("expired") from None
+    except AuthError:
+        raise PasswordFlowError("unavailable") from None
+    provider.sign_out(pending["access_token"])
+    request.session.pop(PENDING_KEY, None)
+    with transaction.atomic():
+        if user.supabase_uid is None:
+            user.supabase_uid = uuid.UUID(pending["uid"])
+            user.save(update_fields=["supabase_uid"])
+        login(request, user, backend=MODEL_BACKEND)
+        record(
+            AuditAction.PASSWORD_SET,
+            actor=user,
+            obj=user,
+            changes={"purpose": pending["purpose"]},
+            request=request,
+        )
+    return user
+
+
+def change_password(request, current_password: str, new_password: str) -> None:
+    user = request.user
+    provider = get_auth_provider()
+    try:
+        session = provider.sign_in(user.email, current_password)
+    except InvalidCredentials:
+        raise PasswordFlowError("wrong_current") from None
+    except AuthError:
+        raise PasswordFlowError("unavailable") from None
+    try:
+        provider.update_password(session.access_token, new_password)
+    except WeakPassword:
+        raise PasswordFlowError("weak") from None
+    except AuthError:
+        raise PasswordFlowError("unavailable") from None
+    finally:
+        provider.sign_out(session.access_token)
+    record(AuditAction.PASSWORD_CHANGED, actor=user, obj=user, request=request)

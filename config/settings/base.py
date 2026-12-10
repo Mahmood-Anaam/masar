@@ -138,6 +138,8 @@ MASAR_AUTH_PROVIDER = env.str("MASAR_AUTH_PROVIDER", default="supabase" if SUPAB
 # --- Branding / build -------------------------------------------------------------------
 MASAR_BRAND_NAME = env.str("MASAR_BRAND_NAME", default="")
 MASAR_VERSION = env.str("MASAR_VERSION", default="dev")
+# Public base URL, used in links sent by e-mail (e.g. https://masar.wasmer.app).
+MASAR_SITE_URL = env.str("MASAR_SITE_URL", default="")
 
 # --- Logging ----------------------------------------------------------------------------
 LOGGING = {

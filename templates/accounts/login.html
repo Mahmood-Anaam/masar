@@ -12,5 +12,5 @@
   {% include "components/form_field.html" with field=form.password %}
   <button type="submit" class="btn-primary w-full">{% translate "Sign in" %}</button>
 </form>
-<p class="mt-4 text-center text-sm"><a class="font-semibold text-primary-700 hover:underline" href="#">{% translate "Forgot your password?" %}</a></p>
+<p class="mt-4 text-center text-sm"><a class="font-semibold text-primary-700 hover:underline" href="{% url 'accounts:forgot_password' %}">{% translate "Forgot your password?" %}</a></p>
 {% endblock %}

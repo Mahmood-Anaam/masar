@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 03:26+0300\n"
+"POT-Creation-Date: 2026-12-10 03:29+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,12 +22,44 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: masar/accounts/forms.py:7
+#: masar/accounts/forms.py:7 masar/accounts/forms.py:37
 msgid "E-mail"
 msgstr ""
 
 #: masar/accounts/forms.py:18
 msgid "Password"
+msgstr ""
+
+#: masar/accounts/forms.py:48
+msgid "New password"
+msgstr ""
+
+#: masar/accounts/forms.py:51
+msgid "At least 12 characters, including at least one letter and one digit."
+msgstr ""
+
+#: masar/accounts/forms.py:54
+msgid "Confirm new password"
+msgstr ""
+
+#: masar/accounts/forms.py:61
+msgid "The password must be at least 12 characters long."
+msgstr ""
+
+#: masar/accounts/forms.py:63
+msgid "The password must contain at least one letter."
+msgstr ""
+
+#: masar/accounts/forms.py:65
+msgid "The password must contain at least one digit."
+msgstr ""
+
+#: masar/accounts/forms.py:73
+msgid "The two passwords do not match."
+msgstr ""
+
+#: masar/accounts/forms.py:79
+msgid "Current password"
 msgstr ""
 
 #: masar/accounts/models.py:42
@@ -86,19 +118,32 @@ msgstr ""
 msgid "login attempts"
 msgstr ""
 
-#: masar/accounts/views.py:17
+#: masar/accounts/views.py:19
 msgid "The e-mail or password is incorrect."
 msgstr ""
 
-#: masar/accounts/views.py:19
+#: masar/accounts/views.py:21
 msgid ""
 "Sign-in is temporarily blocked after too many failed attempts. Try again in "
 "15 minutes."
 msgstr ""
 
-#: masar/accounts/views.py:22
+#: masar/accounts/views.py:24 masar/accounts/views.py:76
+#: templates/accounts/confirm_error.html:7
 msgid ""
 "The sign-in service is temporarily unavailable. Please try again shortly."
+msgstr ""
+
+#: masar/accounts/views.py:78
+msgid "The password does not meet the security policy. Choose a stronger one."
+msgstr ""
+
+#: masar/accounts/views.py:79
+msgid "The current password is incorrect."
+msgstr ""
+
+#: masar/accounts/views.py:159
+msgid "Your password has been changed."
 msgstr ""
 
 #: masar/audit/apps.py:8
@@ -257,6 +302,55 @@ msgstr ""
 msgid "An unexpected error occurred. Please try again later."
 msgstr ""
 
+#: templates/accounts/change_password.html:3
+#: templates/accounts/change_password.html:6
+#: templates/accounts/change_password.html:14
+#: templates/layouts/app_shell.html:49
+msgid "Change password"
+msgstr ""
+
+#: templates/accounts/confirm_error.html:3
+#: templates/accounts/confirm_error.html:9
+msgid "Link not valid"
+msgstr ""
+
+#: templates/accounts/confirm_error.html:6
+msgid "Service temporarily unavailable"
+msgstr ""
+
+#: templates/accounts/confirm_error.html:10
+msgid ""
+"This link is invalid, has already been used or has expired. Request a new "
+"one to continue."
+msgstr ""
+
+#: templates/accounts/confirm_error.html:12
+msgid "Request a new link"
+msgstr ""
+
+#: templates/accounts/forgot_password.html:3
+#: templates/accounts/forgot_password.html:5 templates/accounts/login.html:15
+msgid "Forgot your password?"
+msgstr ""
+
+#: templates/accounts/forgot_password.html:7
+msgid ""
+"If the e-mail is registered, you will receive a link to reset your password "
+"within a few minutes."
+msgstr ""
+
+#: templates/accounts/forgot_password.html:10
+msgid "Enter your e-mail and we will send you a link to set a new password."
+msgstr ""
+
+#: templates/accounts/forgot_password.html:15
+msgid "Send reset link"
+msgstr ""
+
+#: templates/accounts/forgot_password.html:18
+msgid "Back to sign in"
+msgstr ""
+
 #: templates/accounts/login.html:3 templates/accounts/login.html:5
 #: templates/accounts/login.html:13
 msgid "Sign in"
@@ -266,8 +360,13 @@ msgstr ""
 msgid "Accounts are created by your administrator."
 msgstr ""
 
-#: templates/accounts/login.html:15
-msgid "Forgot your password?"
+#: templates/accounts/set_password.html:3
+#: templates/accounts/set_password.html:5
+msgid "Set your password"
+msgstr ""
+
+#: templates/accounts/set_password.html:12
+msgid "Save password and sign in"
 msgstr ""
 
 #: templates/base.html:17
@@ -441,11 +540,11 @@ msgstr ""
 msgid "Open menu"
 msgstr ""
 
-#: templates/layouts/app_shell.html:51
+#: templates/layouts/app_shell.html:52
 msgid "Sign out"
 msgstr ""
 
-#: templates/layouts/app_shell.html:64
+#: templates/layouts/app_shell.html:68
 msgid ""
 "Recovery priorities are relative decision support, not an executable "
 "recovery schedule."
