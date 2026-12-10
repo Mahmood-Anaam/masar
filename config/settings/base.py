@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "csp",
     "masar.core",
     "masar.accounts",
+    "masar.audit",
 ]
 
 MIDDLEWARE = [
