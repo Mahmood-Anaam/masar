@@ -133,7 +133,9 @@ SUPABASE_URL = env.str("SUPABASE_URL", default="").rstrip("/")
 SUPABASE_ANON_KEY = env.str("SUPABASE_ANON_KEY", default="")
 SUPABASE_SERVICE_ROLE_KEY = env.str("SUPABASE_SERVICE_ROLE_KEY", default="")
 # "supabase" in every deployed environment; "fake" (in-memory) for tests and offline development.
-MASAR_AUTH_PROVIDER = env.str("MASAR_AUTH_PROVIDER", default="supabase" if SUPABASE_URL else "fake")
+MASAR_AUTH_PROVIDER = env.str("MASAR_AUTH_PROVIDER", default="") or (
+    "supabase" if SUPABASE_URL else "fake"
+)
 
 # --- Branding / build -------------------------------------------------------------------
 MASAR_BRAND_NAME = env.str("MASAR_BRAND_NAME", default="")

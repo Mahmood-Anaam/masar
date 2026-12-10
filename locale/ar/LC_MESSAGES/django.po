@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 03:31+0300\n"
+"POT-Creation-Date: 2026-12-10 03:33+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #: masar/accounts/apps.py:8
 msgid "Accounts"
@@ -65,12 +66,10 @@ msgid "Current password"
 msgstr "كلمة المرور الحالية"
 
 #: masar/accounts/forms.py:90
-#| msgid "full name"
 msgid "Full name"
 msgstr "الاسم الكامل"
 
 #: masar/accounts/forms.py:96
-#| msgid "preferred language"
 msgid "Preferred language"
 msgstr "اللغة المفضلة"
 
@@ -145,8 +144,8 @@ msgstr "يوجد مستخدم بهذا البريد الإلكتروني بال�
 
 #: masar/accounts/user_views.py:19
 msgid ""
-"This e-mail is already registered in the identity service. Contact technical"
-" support."
+"This e-mail is already registered in the identity service. Contact technical "
+"support."
 msgstr "هذا البريد مسجل مسبقًا في خدمة الهوية. تواصل مع الدعم الفني."
 
 #: masar/accounts/user_views.py:22 masar/accounts/views.py:24
@@ -172,17 +171,14 @@ msgid "Invitation sent to %(email)s."
 msgstr "تم إرسال الدعوة إلى %(email)s."
 
 #: masar/accounts/user_views.py:100
-#| msgid "User updated"
 msgid "User updated."
 msgstr "تم تحديث المستخدم."
 
 #: masar/accounts/user_views.py:119
-#| msgid "User deactivated"
 msgid "User deactivated."
 msgstr "تم تعطيل المستخدم."
 
 #: masar/accounts/user_views.py:125
-#| msgid "User reactivated"
 msgid "User reactivated."
 msgstr "تمت إعادة تفعيل المستخدم."
 
@@ -191,7 +187,6 @@ msgid "Invitation sent again."
 msgstr "تمت إعادة إرسال الدعوة."
 
 #: masar/accounts/user_views.py:147
-#| msgid "User updated"
 msgid "Profile updated."
 msgstr "تم تحديث الملف الشخصي."
 
@@ -457,7 +452,6 @@ msgid "Save password and sign in"
 msgstr "حفظ كلمة المرور وتسجيل الدخول"
 
 #: templates/accounts/users/edit.html:3 templates/accounts/users/edit.html:6
-#| msgid "user"
 msgid "Edit user"
 msgstr "تعديل مستخدم"
 
@@ -472,23 +466,19 @@ msgid "Invite user"
 msgstr "دعوة مستخدم"
 
 #: templates/accounts/users/invite.html:7
-msgid ""
-"The user receives an e-mail to set a password and activate the account."
+msgid "The user receives an e-mail to set a password and activate the account."
 msgstr "سيتلقى المستخدم رسالة بريد لتعيين كلمة المرور وتفعيل الحساب."
 
 #: templates/accounts/users/invite.html:17
-#| msgid "Main navigation"
 msgid "Send invitation"
 msgstr "إرسال الدعوة"
 
 #: templates/accounts/users/list.html:3 templates/accounts/users/list.html:7
 #: templates/layouts/app_shell.html:27
-#| msgid "users"
 msgid "Users"
 msgstr "المستخدمون"
 
 #: templates/accounts/users/list.html:11
-#| msgid "actor e-mail"
 msgid "Search by name or e-mail"
 msgstr "ابحث بالاسم أو البريد الإلكتروني"
 
@@ -497,7 +487,6 @@ msgid "Role"
 msgstr "الدور"
 
 #: templates/accounts/users/list.html:13
-#| msgid "role"
 msgid "All roles"
 msgstr "كل الأدوار"
 
@@ -510,12 +499,10 @@ msgid "All statuses"
 msgstr "كل الحالات"
 
 #: templates/accounts/users/list.html:18 templates/accounts/users/list.html:43
-#| msgid "active"
 msgid "Active"
 msgstr "نشط"
 
 #: templates/accounts/users/list.html:19 templates/accounts/users/list.html:41
-#| msgid "active"
 msgid "Inactive"
 msgstr "معطّل"
 
@@ -528,12 +515,10 @@ msgid "Name"
 msgstr "الاسم"
 
 #: templates/accounts/users/list.html:31
-#| msgid "action"
 msgid "Actions"
 msgstr "الإجراءات"
 
 #: templates/accounts/users/list.html:42
-#| msgid "User invited"
 msgid "Invited"
 msgstr "مدعو"
 
@@ -542,17 +527,14 @@ msgid "Edit"
 msgstr "تعديل"
 
 #: templates/accounts/users/list.html:49
-#| msgid "User invited"
 msgid "Resend invite"
 msgstr "إعادة إرسال الدعوة"
 
 #: templates/accounts/users/list.html:52
-#| msgid "active"
 msgid "Deactivate"
 msgstr "تعطيل"
 
 #: templates/accounts/users/list.html:54
-#| msgid "active"
 msgid "Reactivate"
 msgstr "إعادة تفعيل"
 
@@ -732,8 +714,8 @@ msgid ""
 "Recovery priorities are relative decision support, not an executable "
 "recovery schedule."
 msgstr ""
-"أولويات الاستعادة دعم نسبي لاتخاذ القرار، وليست جدولًا قابلًا للتنفيذ "
-"لعمليات الاستعادة."
+"أولويات الاستعادة دعم نسبي لاتخاذ القرار، وليست جدولًا قابلًا للتنفيذ لعمليات "
+"الاستعادة."
 
 #: templates/layouts/auth.html:9
 msgid "Business continuity decision support"
